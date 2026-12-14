@@ -5,7 +5,7 @@ type Variant = "solid" | "outline" | "ghost";
 type Tone = "ink" | "paper";
 
 const shared =
-  "group relative inline-flex items-center justify-center gap-2.5 " +
+  "group relative inline-flex items-center justify-center gap-2.5 rounded-full " +
   "px-6 py-3.5 text-[0.9375rem] font-medium leading-none " +
   "transition-[background-color,border-color,color] duration-300 ease-out " +
   "disabled:cursor-not-allowed disabled:opacity-55";
@@ -65,10 +65,13 @@ export function ButtonLink({
   ...rest
 }: Props & ComponentPropsWithoutRef<"a">) {
   const external = href?.startsWith("http");
+  /* Ghost reads as a line of text, so only the shapes that look like buttons grow. */
+  const grows = variant !== "ghost" && (href?.startsWith("/") || href?.startsWith("#"));
 
   return (
     <a
       href={href && !external ? withSlash(href) : href}
+      data-grow={grows ? "" : undefined}
       className={`${shared} ${styles(variant, tone)} ${className}`}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...rest}

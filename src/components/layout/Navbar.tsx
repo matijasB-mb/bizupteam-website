@@ -287,7 +287,8 @@ export default function Navbar() {
             </a>
             <Link
               href="/kontakt"
-              className="bg-[var(--ink)] px-5 py-2.5 text-[0.9375rem] font-medium leading-none text-white transition-colors duration-300 hover:bg-[var(--red)] group-data-[theme=dark]/nav:bg-white group-data-[theme=dark]/nav:text-[var(--ink)] group-data-[theme=dark]/nav:hover:bg-[var(--red)] group-data-[theme=dark]/nav:hover:text-white"
+              data-grow=""
+            className="rounded-full bg-[var(--ink)] px-5 py-2.5 text-[0.9375rem] font-medium leading-none text-white transition-colors duration-300 hover:bg-[var(--red)] group-data-[theme=dark]/nav:bg-white group-data-[theme=dark]/nav:text-[var(--ink)] group-data-[theme=dark]/nav:hover:bg-[var(--red)] group-data-[theme=dark]/nav:hover:text-white"
             >
               Kontaktirajte nas
             </Link>
@@ -393,7 +394,8 @@ export default function Navbar() {
             <Link
               href="/kontakt"
               onClick={closeAll}
-              className="mt-3 inline-flex items-center justify-center bg-white px-6 py-4 font-medium text-[var(--ink)]"
+              data-grow=""
+            className="rounded-full mt-3 inline-flex items-center justify-center bg-white px-6 py-4 font-medium text-[var(--ink)]"
             >
               Kontaktirajte nas
             </Link>

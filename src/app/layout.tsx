@@ -3,6 +3,7 @@ import { Archivo, Inter } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
+import GrowTransition from "@/components/ui/GrowTransition";
 import LdJson from "@/components/ui/LdJson";
 import { siteGraph } from "@/lib/jsonld";
 import { indexable, ogImage } from "@/lib/seo";
@@ -91,6 +92,7 @@ export default function RootLayout({
           Preskoči na sadržaj
         </a>
         <SmoothScroll />
+        <GrowTransition />
         <Navbar />
         <main id="sadrzaj">{children}</main>
         <Footer />

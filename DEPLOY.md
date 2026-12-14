@@ -26,13 +26,23 @@ sama provjeri da paket sadrži sve bitno (`index.html`, `404.html`, `upiti.php`,
 
 ## 3. E-mail (obrazac)
 
-`upiti.php` šalje na **info@bizupteam.hr**, a pošiljatelj je isti sandučić.
-Zato:
+`upiti.php` šalje na **info@bizupteam.hr** s iste adrese. **Pošta domene nije na
+web hostingu nego na Microsoft 365** (MX: `bizupteam-hr.mail.protection.outlook.com`,
+provjereno 14.12.2026.). Zato:
 
-- sandučić `info@bizupteam.hr` mora postojati na hostingu;
-- u DNS-u domene trebaju biti **SPF** i **DKIM** (u cPanelu: *Email Deliverability*
-  → *Repair*) — bez njih Gmail i Outlook šalju poruke u spam;
-- ako se adresa ikad promijeni: tri konstante na vrhu `upiti.php`
+- `info@bizupteam.hr` mora postojati u Microsoft 365 (sandučić ili alias).
+  **Ne otvarati ga na web hostingu.**
+- U cPanelu: *Email Routing* → **Remote Mail Exchanger**. Inače poslužitelj
+  poruke zadrži kod sebe i u Outlook ne stigne ništa.
+- U DNS-u (`ns1/ns2.kuhada.net`) SPF zapis mora dopustiti IP poslužitelja na
+  kojem radi `upiti.php`. Sada glasi
+  `v=spf1 ip4:148.163.185.31 include:spf.protection.outlook.com -all`, pa bi
+  poruka s weba pala na provjeri. Ako stranica ostaje na sadašnjem poslužitelju
+  (178.63.25.160):
+  `v=spf1 ip4:178.63.25.160 ip4:148.163.185.31 include:spf.protection.outlook.com -all`
+  Samo dopuniti postojeći zapis: **ne dodavati drugi SPF i ne koristiti
+  *Email Deliverability → Repair*** (može prebrisati zapis za Microsoft 365).
+- Ako se adresa promijeni: tri konstante na vrhu `upiti.php`
   (`PRIMATELJ`, `POSILJATELJ`, `POSILJATELJ_IME`).
 
 Kupac nakon slanja dobiva automatsku potvrdu; isključuje se s
@@ -53,8 +63,9 @@ Kupac nakon slanja dobiva automatsku potvrdu; isključuje se s
 | sitemap | `https://bizupteam.hr/sitemap.xml` | 14 adresa, sve s `/` na kraju |
 
 Ako obrazac javlja grešku: u cPanelu *Errors* / `error_log` piše razlog
-(`[upiti] mail() nije uspio…` znači da hosting nije prihvatio poruku — provjeriti
-da sandučić postoji).
+(`[upiti] mail() nije uspio…` znači da hosting nije prihvatio poruku). Ako
+obrazac javi uspjeh, a mail ne stigne: provjeriti *Email Routing*, SPF i
+karantenu u Microsoft 365.
 
 ## 5. Nakon lansiranja
 

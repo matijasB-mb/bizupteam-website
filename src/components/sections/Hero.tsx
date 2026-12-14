@@ -18,24 +18,24 @@ export default function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
-          background: "radial-gradient(ellipse at 75% 40%, rgba(227,30,36,.16), transparent 60%)",
+          background: "radial-gradient(ellipse at 50% 42%, rgba(227,30,36,.16), transparent 60%)",
         }}
       />
 
-      <div className="shell relative flex flex-1 flex-col justify-center pt-28 pb-16 sm:pb-20">
+      <div className="shell relative flex flex-1 flex-col items-center justify-center pt-28 pb-16 text-center sm:pb-20">
         <SectionLabel tone="paper" className="hero-cue" style={{ "--i": 0 } as React.CSSProperties}>
           {site.cities} · Poslovna rješenja
         </SectionLabel>
 
         <h1
-          className="t-display hero-cue mt-7 max-w-[19ch] text-white"
+          className="t-display hero-cue mt-7 max-w-[19ch] text-balance text-white"
           style={{ "--i": 1 } as React.CSSProperties}
         >
           Jedan partner za sve što vaš ured drži u pogonu.
         </h1>
 
         <p
-          className="t-lead hero-cue mt-7 max-w-[52ch] text-white/70"
+          className="t-lead hero-cue mt-7 max-w-[52ch] text-balance text-white/70"
           style={{ "--i": 2 } as React.CSSProperties}
         >
           Telekomunikacijske usluge kao ugovorni partner A1-a i uredska
@@ -44,7 +44,7 @@ export default function Hero() {
         </p>
 
         <div
-          className="hero-cue mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
+          className="hero-cue mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center sm:gap-4"
           style={{ "--i": 3 } as React.CSSProperties}
         >
           <ButtonLink

@@ -85,7 +85,8 @@ export default function NajamPage() {
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
           <Link
             href="/kontakt"
-            className="group inline-flex items-center gap-2.5 bg-white px-6 py-3.5 text-[0.9375rem] font-medium leading-none text-[var(--ink)] transition-colors duration-300 hover:bg-[var(--red)] hover:text-white"
+            data-grow=""
+            className="rounded-full group inline-flex items-center gap-2.5 bg-white px-6 py-3.5 text-[0.9375rem] font-medium leading-none text-[var(--ink)] transition-colors duration-300 hover:bg-[var(--red)] hover:text-white"
           >
             Zatražite ponudu
             <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
