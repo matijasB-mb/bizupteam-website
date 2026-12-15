@@ -78,12 +78,12 @@ export const usluge: readonly Usluga[] = [
     navOpis: "Telekomunikacije za tvrtke",
     breadcrumb: "A1 telekomunikacije",
     title: "A1 telekomunikacije",
-    metaTitle: "A1 poslovne telekomunikacije",
+    metaTitle: "A1 poslovne usluge za tvrtke",
     metaDescription:
       "Biz Up Team je ugovorni partner A1-a. Savjetujemo poslovne korisnike pri odabiru mobilne i fiksne telefonije, interneta i međunarodne komunikacije.",
     hero: "Telekomunikacije, odabrane prema poslu.",
     heroLead:
-      "Kao ugovorni partner A1-a vodimo tvrtke kroz izbor telekomunikacijskih usluga — od prve procjene potreba do podrške nakon ugovora.",
+      "Kao ugovorni partner A1-a vodimo tvrtke kroz izbor telekomunikacijskih usluga, od prve procjene potreba do podrške nakon ugovora.",
     format: "Poslovni korisnici",
     boja: "A1",
   },
@@ -96,7 +96,7 @@ export const usluge: readonly Usluga[] = [
     title: "A3 kolor",
     metaTitle: "Canon A3 kolor printeri",
     metaDescription:
-      "Canon A3 multifunkcijski uređaji u boji za profesionalni uredski ispis. Najam ili kupnja uz servis i podršku — Biz Up Team, Osijek.",
+      "Canon A3 multifunkcijski uređaji u boji za profesionalni uredski ispis. Najam ili kupnja uz servis i podršku | Biz Up Team, Osijek.",
     hero: "Profesionalni A3 ispis u boji.",
     heroLead:
       "Pouzdana rješenja za kvalitetan, brz i učinkovit ispis u svakodnevnom poslovanju.",
@@ -112,7 +112,7 @@ export const usluge: readonly Usluga[] = [
     title: "A3 monokromatski",
     metaTitle: "Canon A3 crno-bijeli printeri",
     metaDescription:
-      "Canon A3 crno-bijeli multifunkcijski uređaji za velike dnevne volumene ispisa. Servis, toner i podrška — Biz Up Team, Osijek.",
+      "Canon A3 crno-bijeli multifunkcijski uređaji za velike dnevne volumene ispisa. Servis, toner i podrška | Biz Up Team, Osijek.",
     hero: "Brz. Pouzdan. Precizan.",
     heroLead:
       "Profesionalni crno-bijeli A3 ispis za poslovanja kojima je važna učinkovitost.",
@@ -128,7 +128,7 @@ export const usluge: readonly Usluga[] = [
     title: "A4 kolor",
     metaTitle: "Canon A4 kolor printeri",
     metaDescription:
-      "Canon A4 multifunkcijski uređaji u boji za svakodnevni uredski ispis. Kompaktno rješenje uz servis i podršku — Biz Up Team, Osijek.",
+      "Canon A4 multifunkcijski uređaji u boji za svakodnevni uredski ispis. Kompaktno rješenje uz servis i podršku | Biz Up Team, Osijek.",
     hero: "Boja koja izgleda profesionalno.",
     heroLead:
       "Kompaktna i učinkovita rješenja za svakodnevni uredski ispis.",
@@ -144,7 +144,7 @@ export const usluge: readonly Usluga[] = [
     title: "A4 monokromatski",
     metaTitle: "Canon A4 crno-bijeli printeri",
     metaDescription:
-      "Canon A4 crno-bijeli uređaji za svakodnevne poslovne potrebe. Jednostavno, brzo i pouzdano — Biz Up Team, Osijek.",
+      "Canon A4 crno-bijeli uređaji za svakodnevne poslovne potrebe. Jednostavno, brzo i pouzdano | Biz Up Team, Osijek.",
     hero: "Jednostavno. Brzo. Pouzdano.",
     heroLead: "Crno-bijeli ispis za svakodnevne poslovne potrebe.",
     format: "A4",
@@ -157,9 +157,9 @@ export const usluge: readonly Usluga[] = [
     navOpis: "Fleksibilno rješenje za poslovni ispis",
     breadcrumb: "Najam printera",
     title: "Najam printera",
-    metaTitle: "Najam printera za tvrtke",
+    metaTitle: "Najam printera za tvrtke, Osijek i Zagreb",
     metaDescription:
-      "Najam Canon printera bez velikog početnog ulaganja. Uređaj, servis i potrošni materijal prema dogovoru — Biz Up Team, Osijek.",
+      "Najam Canon printera bez velikog početnog ulaganja. Uređaj, servis i potrošni materijal prema dogovoru | Biz Up Team, Osijek.",
     hero: "Printer bez velikog početnog ulaganja.",
     heroLead:
       "Odaberite uređaj koji odgovara vašem poslovanju, a mi ćemo se pobrinuti za ostatak.",
@@ -197,7 +197,7 @@ export const uredaji: Record<
       serija: "imageRUNNER ADVANCE DX C3926i",
       modeli: ["C3926i"],
       opis:
-        "A3 multifunkcijski uređaj u boji iz serije C3900. Građen oko rada s oblakom i dijeljenja dokumenata unutar tima — ispisuje, kopira, skenira i šalje iz istog kućišta.",
+        "A3 multifunkcijski uređaj u boji iz serije C3900. Građen oko rada s oblakom i dijeljenja dokumenata unutar tima: ispisuje, kopira, skenira i šalje iz istog kućišta.",
       slike: [
         "/images/canon/irdx-c3926i-1.webp",
         "/images/canon/irdx-c3926i-2.webp",
@@ -302,7 +302,7 @@ export const uredaji: Record<
       serija: "imageRUNNER 1643i II",
       modeli: ["1643i II"],
       opis:
-        "Uređaj koji nudimo u svim paketima najma. Brz, provjeren u radu i jednostavan za održavanje — radna konjica za svakodnevni uredski ispis.",
+        "Uređaj koji nudimo u svim paketima najma. Brz, provjeren u radu i jednostavan za održavanje, radna konjica za svakodnevni uredski ispis.",
       slike: [
         "/images/canon/ir-1643i-1.webp",
         "/images/canon/ir-1643i-2.webp",
@@ -367,7 +367,7 @@ export const custom = {
   label: "Custom rješenja",
   naslov: "Ne vidite ono što tražite?",
   tekst:
-    "Uređaji iznad su ono što nudimo u pravilu. Ako vaše poslovanje traži nešto drugo — drugi format, veći volumen, više uređaja na više lokacija ili poseban način rada s dokumentima — složimo rješenje prema potrebi.",
+    "Uređaji iznad su ono što nudimo u pravilu. Ako vaše poslovanje traži nešto drugo (drugi format, veći volumen, više uređaja na više lokacija ili poseban način rada s dokumentima), složimo rješenje prema potrebi.",
   kratko:
     "Ovo je redovna ponuda. Za drugačije potrebe slažemo rješenje po mjeri.",
   cta: "Recite nam što trebate",

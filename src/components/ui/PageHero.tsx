@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import AmbientFlow from "@/components/ui/AmbientFlow";
 import LdJson from "@/components/ui/LdJson";
 import { breadcrumbGraph } from "@/lib/jsonld";
+import type { Lang } from "@/lib/i18n";
+import { ui } from "@/lib/text";
 
 export type Crumb = { label: string; href?: string };
 
@@ -18,6 +20,7 @@ export type Crumb = { label: string; href?: string };
  * which is how the quieter pages keep their own personality.
  */
 export default function PageHero({
+  lang,
   crumbs,
   eyebrow,
   title,
@@ -25,6 +28,7 @@ export default function PageHero({
   aside,
   children,
 }: {
+  lang: Lang;
   crumbs?: Crumb[];
   eyebrow?: string;
   title: string;
@@ -52,8 +56,8 @@ export default function PageHero({
 
       <div className="shell relative">
         {crumbs && crumbs.length > 0 && (
-          <nav aria-label="Putanja" className="hero-cue mb-9" style={{ "--i": 0 } as React.CSSProperties}>
-            <LdJson data={breadcrumbGraph(crumbs)} />
+          <nav aria-label={ui[lang].breadcrumbs} className="hero-cue mb-9" style={{ "--i": 0 } as React.CSSProperties}>
+            <LdJson data={breadcrumbGraph(crumbs, lang)} />
             <ol className="t-label flex flex-wrap items-center gap-2 text-white/45">
               {crumbs.map((c, i) => (
                 <li key={c.label} className="flex items-center gap-2">

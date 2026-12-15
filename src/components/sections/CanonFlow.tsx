@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { canon } from "@/lib/site";
+import { getSite } from "@/lib/content";
+import type { Lang } from "@/lib/i18n";
 
 /**
  * The path one document takes through the Canon service, drawn as a red line
@@ -16,7 +17,8 @@ import { canon } from "@/lib/site";
  * Without JS, or with reduced motion, the line renders complete and every
  * station reads as reached — the content never depends on the animation.
  */
-export default function CanonFlow() {
+export default function CanonFlow({ lang }: { lang: Lang }) {
+  const { canon } = getSite(lang);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

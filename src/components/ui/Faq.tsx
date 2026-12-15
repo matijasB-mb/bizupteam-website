@@ -1,14 +1,22 @@
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
 import LdJson from "@/components/ui/LdJson";
-import { faq } from "@/lib/faq";
+import { getFaq } from "@/lib/faq";
+import type { Lang } from "@/lib/i18n";
+
+const copy = {
+  hr: { label: "Pitanja", title: "Što nas najčešće pitaju" },
+  en: { label: "Questions", title: "What we are asked most often" },
+};
 
 /**
  * Pitanja i odgovori, kao native <details>: radi bez JavaScripta, pristupačno
  * je tipkovnicom i čitačima, a odgovori ostaju u HTML-u pa ih tražilice i
  * AI sustavi vide u cijelosti. Strukturirani podaci dolaze iz istog popisa.
  */
-export default function Faq() {
+export default function Faq({ lang }: { lang: Lang }) {
+  const T = copy[lang];
+  const faq = getFaq(lang);
   const data = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -26,8 +34,8 @@ export default function Faq() {
         <div className="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
           <div className="lg:col-span-4">
             <Reveal>
-              <SectionLabel>Pitanja</SectionLabel>
-              <h2 className="t-h2 mt-7 max-w-[12ch]">Što nas najčešće pitaju</h2>
+              <SectionLabel>{T.label}</SectionLabel>
+              <h2 className="t-h2 mt-7 max-w-[12ch]">{T.title}</h2>
             </Reveal>
           </div>
 

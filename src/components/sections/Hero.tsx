@@ -1,14 +1,33 @@
 import SectionLabel from "@/components/ui/SectionLabel";
 import { ButtonLink } from "@/components/ui/Button";
-import { site } from "@/lib/site";
+import type { Lang } from "@/lib/i18n";
+
+const copy = {
+  hr: {
+    label: "Hrvatska · Poslovna rješenja",
+    title: "Jedan partner za sve što vaš ured drži u pogonu.",
+    lead: "Telekomunikacijske usluge kao ugovorni partner A1-a i uredska tehnologija kao partner Canona. Iz Osijeka i Zagreba, za tvrtke koje žele manje dobavljača i brže odgovore.",
+    primary: "Kontaktirajte nas",
+    secondary: "Istražite usluge",
+  },
+  en: {
+    label: "Croatia · Business solutions",
+    title: "One partner for everything that keeps your office running.",
+    lead: "Telecommunications services as a contract partner of A1 and office technology as a Canon partner. From Osijek and Zagreb, for companies that want fewer suppliers and faster answers.",
+    primary: "Contact us",
+    secondary: "Explore services",
+  },
+} satisfies Record<Lang, Record<string, string>>;
 
 /**
  * Naslovni blok: tamna podloga, crveni odsjaj i tekst.
  *
- * Carries `id="top"` so the navbar goes transparent over it, as on every other
- * dark opening band.
+ * Carries `id="top"` so the navbar goes transparent over it, as on every
+ * other dark opening band.
  */
-export default function Hero() {
+export default function Hero({ lang }: { lang: Lang }) {
+  const T = copy[lang];
+
   return (
     <section
       id="top"
@@ -24,23 +43,21 @@ export default function Hero() {
 
       <div className="shell relative flex flex-1 flex-col items-center justify-center pt-28 pb-16 text-center sm:pb-20">
         <SectionLabel tone="paper" className="hero-cue" style={{ "--i": 0 } as React.CSSProperties}>
-          {site.cities} · Poslovna rješenja
+          {T.label}
         </SectionLabel>
 
         <h1
           className="t-display hero-cue mt-7 max-w-[19ch] text-balance text-white"
           style={{ "--i": 1 } as React.CSSProperties}
         >
-          Jedan partner za sve što vaš ured drži u pogonu.
+          {T.title}
         </h1>
 
         <p
           className="t-lead hero-cue mt-7 max-w-[52ch] text-balance text-white/70"
           style={{ "--i": 2 } as React.CSSProperties}
         >
-          Telekomunikacijske usluge kao ugovorni partner A1-a i uredska
-          tehnologija kao partner Canona. Iz Osijeka i Zagreba, za tvrtke koje
-          žele manje dobavljača i brže odgovore.
+          {T.lead}
         </p>
 
         <div
@@ -53,10 +70,10 @@ export default function Hero() {
             tone="paper"
             className="border-[var(--red)]! bg-[var(--red)]! text-white! hover:border-[var(--red-on-dark)]! hover:bg-[var(--red-on-dark)]!"
           >
-            Kontaktirajte nas
+            {T.primary}
           </ButtonLink>
           <ButtonLink href="#usluge" variant="outline" tone="paper">
-            Istražite usluge
+            {T.secondary}
           </ButtonLink>
         </div>
       </div>

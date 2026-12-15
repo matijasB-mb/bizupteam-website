@@ -3,7 +3,26 @@ import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
 import AmbientFlow from "@/components/ui/AmbientFlow";
 import { ButtonLink } from "@/components/ui/Button";
-import { a1, images } from "@/lib/site";
+import { getSite } from "@/lib/content";
+import type { Lang } from "@/lib/i18n";
+import { images } from "@/lib/site";
+
+const copy = {
+  hr: {
+    service: "Usluga",
+    alt: "Snop optičkih vlakana u tami, svjetlo putuje kroz svako vlakno",
+    promise: "Povezani. Gdje god posao treba.",
+    notSure: "Niste sigurni koji vam model odgovara? Prođimo zajedno kroz trenutne račune i potrošnju.",
+    cta: "Dogovorite razgovor",
+  },
+  en: {
+    service: "Service",
+    alt: "A bundle of optical fibres in the dark, with light travelling through each strand",
+    promise: "Connected. Wherever business takes you.",
+    notSure: "Not sure which model suits you? Let us go through your current bills and usage together.",
+    cta: "Arrange a conversation",
+  },
+};
 
 /**
  * Usluga 01 — A1. Rendered dark so the two services read as two different
@@ -12,7 +31,10 @@ import { a1, images } from "@/lib/site";
  * Copy discipline: Biz Up advises on A1 services, it does not resell them.
  * No products, prices or claims beyond what the client confirmed in writing.
  */
-export default function ServiceA1() {
+export default function ServiceA1({ lang }: { lang: Lang }) {
+  const T = copy[lang];
+  const { a1 } = getSite(lang);
+
   return (
     <section className="section relative overflow-hidden bg-[var(--ink)] text-white">
       {/* Carries the hero's ambient through the page's second dark movement */}
@@ -23,7 +45,7 @@ export default function ServiceA1() {
           {/* Index column */}
           <div className="lg:col-span-3">
             <Reveal>
-              <SectionLabel tone="paper">Usluga {a1.index}</SectionLabel>
+              <SectionLabel tone="paper">{T.service} {a1.index}</SectionLabel>
               <p
                 className="t-numeral mt-6 text-white/12"
                 aria-hidden="true"
@@ -37,7 +59,7 @@ export default function ServiceA1() {
           <div className="lg:col-span-9">
             <Reveal delay={80}>
               <p className="t-label mb-5 text-[var(--red-on-dark)]">
-                {a1.kicker} — {a1.brand}
+                {a1.kicker} | {a1.brand}
               </p>
               <h2 className="t-h2 max-w-[16ch] text-white">{a1.title}</h2>
               <p className="t-lead mt-8 max-w-[54ch] text-white/72">{a1.lead}</p>
@@ -54,7 +76,7 @@ export default function ServiceA1() {
           >
             <Image
               src={images.telecom}
-              alt="Snop optičkih vlakana u tami, svjetlo putuje kroz svako vlakno"
+              alt={T.alt}
               fill
               sizes="(min-width: 1344px) 1216px, 100vw"
               loading="lazy"
@@ -79,7 +101,7 @@ export default function ServiceA1() {
                   letterSpacing: "-0.03em",
                 }}
               >
-                Povezani. Gdje god posao treba.
+                {T.promise}
               </p>
             </div>
           </div>
@@ -107,12 +129,9 @@ export default function ServiceA1() {
 
         <Reveal delay={120}>
           <div className="mt-14 flex flex-col items-start gap-6 border-t border-white/12 pt-10 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-[46ch] text-white/50">
-              Niste sigurni koji vam model odgovara? Prođimo zajedno kroz
-              trenutne račune i potrošnju.
-            </p>
+            <p className="max-w-[46ch] text-white/50">{T.notSure}</p>
             <ButtonLink href="#kontakt" variant="solid" tone="paper" className="shrink-0">
-              Dogovorite razgovor
+              {T.cta}
             </ButtonLink>
           </div>
         </Reveal>

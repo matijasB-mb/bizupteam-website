@@ -81,7 +81,23 @@ function wordmark(size) {
 
 /* ── OG slika ──────────────────────────────────────────────────────────── */
 
-function ogCard() {
+const OG_TEXT = {
+  hr: {
+    line1: "Telekomunikacije",
+    line2: "i uredska tehnologija.",
+    sub: "Ugovorni partner A1-a i partner Canona za poslovne korisnike.",
+    cities: "Osijek · Zagreb",
+  },
+  en: {
+    line1: "Telecommunications",
+    line2: "and office technology.",
+    sub: "Contract partner of A1 and Canon partner for businesses.",
+    cities: "Osijek · Zagreb",
+  },
+};
+
+function ogCard(lang = "hr") {
+  const T = OG_TEXT[lang];
   return h(
     "div",
     {
@@ -116,13 +132,13 @@ function ogCard() {
             color: "#FFFFFF",
           },
         },
-        h("div", { style: { display: "flex" } }, "Telekomunikacije"),
-        h("div", { style: { display: "flex" } }, "i uredska tehnologija."),
+        h("div", { style: { display: "flex" } }, T.line1),
+        h("div", { style: { display: "flex" } }, T.line2),
       ),
       h(
         "div",
         { style: { fontSize: 29, fontWeight: 400, color: "rgba(255,255,255,0.58)", marginTop: 26, maxWidth: 820 } },
-        "Ugovorni partner A1-a i partner Canona za poslovne korisnike.",
+        T.sub,
       ),
     ),
     h(
@@ -141,7 +157,7 @@ function ogCard() {
           fontWeight: 500,
         },
       },
-      h("div", { style: { display: "flex" } }, "Osijek · Zagreb"),
+      h("div", { style: { display: "flex" } }, T.cities),
       h("div", { style: { display: "flex", color: "rgba(255,255,255,0.8)" } }, "bizupteam.hr"),
     ),
   );
@@ -209,6 +225,11 @@ const fonts = [
 const og = await render(ogCard(), { width: 1200, height: 630, fonts });
 writeFileSync(join(app, "opengraph-image.png"), og);
 console.log(`napisano  src/app/opengraph-image.png (1200×630, ${og.length} B)`);
+
+/* Engleska inačica: običan statički asset, jer je ruta /en/ iste aplikacije. */
+const ogEn = await render(ogCard("en"), { width: 1200, height: 630, fonts });
+writeFileSync(join(root, "public", "og-en.png"), ogEn);
+console.log(`napisano  public/og-en.png (1200×630, ${ogEn.length} B)`);
 
 const icon512 = await logoIcon(512);
 writeFileSync(join(app, "icon.png"), icon512);

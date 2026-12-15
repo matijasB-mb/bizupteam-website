@@ -3,7 +3,38 @@ import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Figure from "@/components/ui/Figure";
-import { contact, images, tim, type ClanTima } from "@/lib/site";
+import { getSite } from "@/lib/content";
+import { path, type Lang } from "@/lib/i18n";
+import { contact, images, type ClanTima } from "@/lib/site";
+
+const copy = {
+  hr: {
+    label: "Naš tim",
+    title: "Ljudi iza rješenja.",
+    lead: "Tehnologija je važna. Ljudi koji stoje iza nje još su važniji, kod nas znate koga zovete i tko vam odgovara.",
+    members: "Članovi tima",
+    figAlt: "Tim za zajedničkim stolom radi na prijenosnim računalima",
+    noIdea: "Ne znate koga zvati? Nazovite centralu na",
+    orWrite: "ili pišite na",
+    redirect: "preusmjerimo vas osobi koja vam može odgovoriti.",
+    linkedin: "LinkedIn profil",
+    teaserLead: "Kod nas znate koga zovete i tko vam odgovara.",
+    meet: "Upoznajte tim",
+  },
+  en: {
+    label: "Our team",
+    title: "The people behind the solutions.",
+    lead: "Technology matters. The people behind it matter even more: with us you know who you are calling and who is answering.",
+    members: "Team members",
+    figAlt: "A team working on laptops around a shared table",
+    noIdea: "Not sure who to call? Phone our main line on",
+    orWrite: "or write to",
+    redirect: "we will put you through to the person who can help.",
+    linkedin: "LinkedIn profile",
+    teaserLead: "With us you know who you are calling and who is answering.",
+    meet: "Meet the team",
+  },
+} satisfies Record<Lang, Record<string, string>>;
 
 function LinkedInMark() {
   return (
@@ -32,7 +63,7 @@ function Portrait({ member }: { member: ClanTima }) {
   );
 }
 
-function Card({ member, index }: { member: ClanTima; index: number }) {
+function Card({ member, index, lang }: { member: ClanTima; index: number; lang: Lang }) {
   return (
     <Reveal delay={index * 90} className="h-full">
       <article className="group flex h-full flex-col border-t border-[var(--line-strong)] pt-6">
@@ -77,7 +108,7 @@ function Card({ member, index }: { member: ClanTima; index: number }) {
                 href={member.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`LinkedIn profil — ${member.name}`}
+                aria-label={`${copy[lang].linkedin}: ${member.name}`}
                 className="inline-flex h-9 w-9 items-center justify-center text-[var(--muted)] transition-colors duration-300 hover:text-[var(--red-on-light)] group-hover:text-[var(--text-2)]"
               >
                 <LinkedInMark />
@@ -97,7 +128,10 @@ function Card({ member, index }: { member: ClanTima; index: number }) {
  *
  * Names, roles and numbers come from the client — see the note in lib/site.ts.
  */
-export default function Team({ showIntro = true }: { showIntro?: boolean } = {}) {
+export default function Team({ lang, showIntro = true }: { lang: Lang; showIntro?: boolean }) {
+  const T = copy[lang];
+  const { tim } = getSite(lang);
+
   return (
     <section id="tim" className="section bg-[var(--paper-mute)]">
       <div className="shell">
@@ -105,24 +139,21 @@ export default function Team({ showIntro = true }: { showIntro?: boolean } = {})
         <Reveal>
           <div className="grid gap-y-8 lg:grid-cols-12 lg:gap-x-16">
             <div className="lg:col-span-6">
-              <SectionLabel>Naš tim</SectionLabel>
-              <h2 className="t-h2 mt-7 max-w-[12ch]">
-                Ljudi iza rješenja.
-              </h2>
+              <SectionLabel>{T.label}</SectionLabel>
+              <h2 className="t-h2 mt-7 max-w-[12ch]">{T.title}</h2>
             </div>
-            <p className="t-lead lg:col-span-5 lg:col-start-8 lg:self-end">
-              Tehnologija je važna. Ljudi koji stoje iza nje još su važniji —
-              kod nas znate koga zovete i tko vam odgovara.
-            </p>
+            <p className="t-lead lg:col-span-5 lg:col-start-8 lg:self-end">{T.lead}</p>
           </div>
         </Reveal>
         )}
 
         {/* Grounds the section in real work before the portrait grid */}
+        {!showIntro && <h2 className="sr-only">{T.members}</h2>}
+
         <Figure
           className={showIntro ? "mt-16 sm:mt-20" : ""}
           src={images.teamWorking}
-          alt="Tim za zajedničkim stolom radi na prijenosnim računalima"
+          alt={T.figAlt}
           ratio="21 / 9"
           sizes="(min-width: 1344px) 1216px, 100vw"
         />
@@ -131,27 +162,27 @@ export default function Team({ showIntro = true }: { showIntro?: boolean } = {})
             the cards get a wider measure for the longer role titles. */}
         <div className="mt-20 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {tim.map((member, i) => (
-            <Card key={member.id} member={member} index={i} />
+            <Card key={member.id} member={member} index={i} lang={lang} />
           ))}
         </div>
 
         <Reveal>
           <p className="mt-14 max-w-[52ch] text-[0.9375rem] leading-relaxed text-[var(--muted)]">
-            Ne znate koga zvati? Nazovite centralu na{" "}
+            {T.noIdea}{" "}
             <a
               href={contact.phoneHref}
               className="tabular-nums text-[var(--text)] underline underline-offset-4 transition-colors duration-300 hover:text-[var(--red-on-light)]"
             >
               {contact.phone}
             </a>{" "}
-            ili pišite na{" "}
+            {T.orWrite}{" "}
             <a
               href={contact.emailHref}
               className="text-[var(--text)] underline underline-offset-4 transition-colors duration-300 hover:text-[var(--red-on-light)]"
             >
               {contact.email}
-            </a>{" "}
-            — preusmjerimo vas osobi koja vam može odgovoriti.
+            </a>{" "},
+            {T.redirect}
           </p>
         </Reveal>
       </div>
@@ -164,25 +195,25 @@ export default function Team({ showIntro = true }: { showIntro?: boolean } = {})
  * Homepage version: a heading, one line and a link. The people themselves live
  * on /tim — repeating six cards here only pushed the contact form further down.
  */
-export function TeamTeaser() {
+export function TeamTeaser({ lang }: { lang: Lang }) {
+  const T = copy[lang];
+
   return (
     <section id="tim" className="section bg-[var(--paper-mute)]">
       <div className="shell">
         <Reveal>
           <div className="grid gap-y-8 lg:grid-cols-12 lg:items-end lg:gap-x-16">
             <div className="lg:col-span-6">
-              <SectionLabel>Naš tim</SectionLabel>
-              <h2 className="t-h2 mt-7 max-w-[12ch]">Ljudi iza rješenja.</h2>
+              <SectionLabel>{T.label}</SectionLabel>
+              <h2 className="t-h2 mt-7 max-w-[12ch]">{T.title}</h2>
             </div>
             <div className="lg:col-span-5 lg:col-start-8">
-              <p className="t-lead">
-                Kod nas znate koga zovete i tko vam odgovara.
-              </p>
+              <p className="t-lead">{T.teaserLead}</p>
               <Link
-                href="/tim"
+                href={path("team", lang)}
                 className="group mt-8 inline-flex items-center gap-2.5 border-b border-[var(--line-strong)] pb-1.5 text-[0.9375rem] font-medium transition-colors duration-300 hover:border-[var(--red)] hover:text-[var(--red-on-light)]"
               >
-                Upoznajte tim
+                {T.meet}
                 <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>

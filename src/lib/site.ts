@@ -16,7 +16,7 @@ export const site = {
   cities: "Osijek i Zagreb",
   tagline: "Telekomunikacije i uredska tehnologija na jednom mjestu.",
   description:
-    "Biz Up Team — partner A1-a za telekomunikacijske usluge i partner Canona za najam i prodaju printera, skenera te cloud rješenja za urede. Osijek i Zagreb.",
+    "Biz Up Team: partner A1-a za telekomunikacijske usluge i partner Canona za najam i prodaju printera, skenera te cloud rješenja za urede. Osijek i Zagreb.",
 } as const;
 
 /* ── Uredi ─────────────────────────────────────────────────────────────
@@ -36,7 +36,7 @@ export type Ured = {
 export const uredi: readonly Ured[] = [
   {
     id: "osijek",
-    label: "Osijek — sjedište",
+    label: "Osijek | sjedište",
     city: "Osijek",
     street: "ul. Ljudevita Posavskog 7",
     postal: "31000",
@@ -75,14 +75,15 @@ export const contact = {
   emailHref: "mailto:info@bizupteam.hr",
 } as const;
 
-/* Navigation points at real routes. The homepage keeps its own in-page
-   anchors for its section CTAs — those still work and are not nav targets. */
+/* Navigacija: ključevi stranica, ne adrese. Adresa ovisi o jeziku i dolazi iz
+   lib/i18n.ts, pa se stavka ne može razići između hrvatske i engleske inačice.
+   Naslovnica ima vlastita sidra za svoje CTA-ove; ona nisu ciljevi navigacije. */
 export const nav = [
-  { label: "O nama", href: "/o-nama" },
-  { label: "Usluge", href: "/usluge" },
-  { label: "Zašto Biz Up", href: "/zasto-biz-up" },
-  { label: "Tim", href: "/tim" },
-  { label: "Kontakt", href: "/kontakt" },
+  { label: "O nama", key: "about" },
+  { label: "Usluge", key: "services" },
+  { label: "Zašto Biz Up", key: "why" },
+  { label: "Tim", key: "team" },
+  { label: "Kontakt", key: "contact" },
 ] as const;
 
 /* ── Usluga 01 — A1 ────────────────────────────────────────────────────
@@ -95,7 +96,7 @@ export const a1 = {
   kicker: "Ugovorni partner",
   brand: "A1",
   title: "Telekomunikacije za poslovne korisnike",
-  lead: "Kao ugovorni partner A1-a savjetujemo poslovne korisnike i vodimo ih kroz izbor telekomunikacijskih usluga — od prve procjene potreba do ugovora i podrške nakon njega.",
+  lead: "Kao ugovorni partner A1-a savjetujemo poslovne korisnike i vodimo ih kroz izbor telekomunikacijskih usluga, od prve procjene potreba do ugovora i podrške nakon njega.",
   body: "Ne nastupamo kao operator. A1 je pružatelj usluge; naša je uloga da vam pomognemo odabrati ono što vašoj tvrtki stvarno treba i da poslije imate koga nazvati.",
   items: [
     {
@@ -124,12 +125,12 @@ export const canon = {
   kicker: "Ovlašteni partner",
   brand: "Canon",
   title: "Najam i prodaja uredskih uređaja",
-  lead: "Specijalizirani smo za Canon printere, skenere i multifunkcijske uređaje — u najmu ili kupnji, uz servis, održavanje i automatsku dostavu tonera.",
+  lead: "Specijalizirani smo za Canon printere, skenere i multifunkcijske uređaje, u najmu ili kupnji, uz servis, održavanje i automatsku dostavu tonera.",
   body: "Najam znači predvidiv mjesečni trošak umjesto velike početne investicije, uz uređaj koji ostaje najnoviji i podršku koja je uključena u cijenu.",
   pillars: [
     {
       title: "Automatska dostava tonera",
-      text: "Uređaji su povezani sustavom koji prati brojač ispisa. Toner stiže prije nego što ponestane — bez naručivanja i bez zaliha na polici.",
+      text: "Uređaji su povezani sustavom koji prati brojač ispisa. Toner stiže prije nego što ponestane, bez naručivanja i bez zaliha na polici.",
     },
     {
       title: "Servis i održavanje",
@@ -137,7 +138,7 @@ export const canon = {
     },
     {
       title: "Cloud i digitalizacija",
-      text: "Skeniranje u cloud i arhiviranje dokumenata — papir koji dolazi u ured završava kao datoteka koju možete pronaći.",
+      text: "Skeniranje u cloud i arhiviranje dokumenata: papir koji dolazi u ured završava kao datoteka koju možete pronaći.",
     },
   ],
   /* The path a single document takes through the service. Drawn as the

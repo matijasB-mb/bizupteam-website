@@ -26,7 +26,7 @@ const PRIMATELJ = 'info@bizupteam.hr';
 const POSILJATELJ = 'info@bizupteam.hr';
 
 /** Ime koje se vidi u pretincu. */
-const POSILJATELJ_IME = 'Biz Up Team — web obrazac';
+const POSILJATELJ_IME = 'Biz Up Team | web obrazac';
 
 /** Automatska potvrda pošiljatelju upita. Postaviti na false za isključivanje. */
 const AUTOODGOVOR = true;
@@ -57,6 +57,10 @@ if (!function_exists('mb_substr')) {
         return utf8_encode($duljina === null ? substr($d, $od) : substr($d, $od, $duljina));
     }
 }
+
+/* PHP upozorenje ispisano prije odgovora pokvarilo bi JSON, pa bi obrazac javio
+   grešku iako je poruka otišla. Greške idu samo u log. */
+ini_set('display_errors', '0');
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -172,6 +176,10 @@ if (ocisti($tijelo['website'] ?? '', 200) !== '') {
     odgovor(200, ['ok' => true]);
 }
 
+/* Jezik stranice s koje je upit poslan. Određuje samo jezik automatske
+   potvrde kupcu i oznaku u naslovu obavijesti; bilo što drugo je hrvatski. */
+$jezik = (($tijelo['jezik'] ?? '') === 'en') ? 'en' : 'hr';
+
 $podaci = [
     'ime'     => ocisti($tijelo['ime'] ?? '', 100),
     'tvrtka'  => ocisti($tijelo['tvrtka'] ?? '', 120),
@@ -272,41 +280,41 @@ $html = <<<HTML
 <title>Novi upit s web stranice</title>
 </head>
 <body style="margin:0;padding:0;background:#F4F2EF;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Upit od {$naslovIme} — {$vrijeme}</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Upit od {$naslovIme} | {$vrijeme}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F2EF;padding:32px 16px;">
 <tr><td align="center">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;">
 
-    <tr><td style="background:{$tinta};padding:28px 32px;">
-      <div style="font:700 17px/1 Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;">BIZ&nbsp;UP&nbsp;TEAM</div>
-      <div style="height:2px;width:34px;background:{$crvena};margin-top:14px;"></div>
-      <div style="font:400 13px/1.4 Arial,Helvetica,sans-serif;color:rgba(255,255,255,.6);margin-top:14px;">Novi upit s web stranice</div>
-    </td></tr>
+<tr><td style="background:{$tinta};padding:28px 32px;">
+  <div style="font:700 17px/1 Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;">BIZ&nbsp;UP&nbsp;TEAM</div>
+  <div style="height:2px;width:34px;background:{$crvena};margin-top:14px;"></div>
+  <div style="font:400 13px/1.4 Arial,Helvetica,sans-serif;color:rgba(255,255,255,.6);margin-top:14px;">Novi upit s web stranice</div>
+</td></tr>
 
-    <tr><td style="padding:32px 32px 8px;">
-      <div style="font:600 24px/1.25 Arial,Helvetica,sans-serif;color:{$tinta};">{$naslovIme}</div>
-      <div style="font:400 13px/1.4 Arial,Helvetica,sans-serif;color:#6B6B70;margin-top:8px;">Zaprimljeno {$vrijeme}</div>
-    </td></tr>
+<tr><td style="padding:32px 32px 8px;">
+  <div style="font:600 24px/1.25 Arial,Helvetica,sans-serif;color:{$tinta};">{$naslovIme}</div>
+  <div style="font:400 13px/1.4 Arial,Helvetica,sans-serif;color:#6B6B70;margin-top:8px;">Zaprimljeno {$vrijeme}</div>
+</td></tr>
 
-    <tr><td style="padding:16px 32px 0;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:2px solid {$tinta};">
-        {$retci}
-      </table>
-    </td></tr>
+<tr><td style="padding:16px 32px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:2px solid {$tinta};">
+    {$retci}
+  </table>
+</td></tr>
 
-    <tr><td style="padding:32px;">
-      <div style="font:500 11px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#6B6B70;">Poruka</div>
-      <div style="border-left:2px solid {$crvena};padding:4px 0 4px 18px;margin-top:14px;font:400 16px/1.65 Arial,Helvetica,sans-serif;color:{$tinta};">{$porukaHtml}</div>
-    </td></tr>
+<tr><td style="padding:32px;">
+  <div style="font:500 11px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#6B6B70;">Poruka</div>
+  <div style="border-left:2px solid {$crvena};padding:4px 0 4px 18px;margin-top:14px;font:400 16px/1.65 Arial,Helvetica,sans-serif;color:{$tinta};">{$porukaHtml}</div>
+</td></tr>
 
-    <tr><td style="padding:0 32px 36px;">
-      <a href="mailto:{$emailZaOdgovor}?subject=Odgovor%20na%20Va%C5%A1%20upit" style="display:inline-block;background:{$crvena};color:#FFFFFF;font:500 15px/1 Arial,Helvetica,sans-serif;padding:15px 26px;text-decoration:none;">Odgovorite na upit</a>
-      <div style="font:400 13px/1.5 Arial,Helvetica,sans-serif;color:#6B6B70;margin-top:14px;">Ili jednostavno pritisnite „Reply" — odgovor ide izravno pošiljatelju.</div>
-    </td></tr>
+<tr><td style="padding:0 32px 36px;">
+  <a href="mailto:{$emailZaOdgovor}?subject=Odgovor%20na%20Va%C5%A1%20upit" style="display:inline-block;background:{$crvena};color:#FFFFFF;font:500 15px/1 Arial,Helvetica,sans-serif;padding:15px 26px;text-decoration:none;">Odgovorite na upit</a>
+  <div style="font:400 13px/1.5 Arial,Helvetica,sans-serif;color:#6B6B70;margin-top:14px;">Ili jednostavno pritisnite „Reply", odgovor ide izravno pošiljatelju.</div>
+</td></tr>
 
-    <tr><td style="border-top:1px solid #E8E6E3;padding:20px 32px;font:400 12px/1.6 Arial,Helvetica,sans-serif;color:#8A8A90;">
-      Poslano s obrasca na <a href="{$web}" style="color:#8A8A90;">bizupteam.hr</a> &nbsp;·&nbsp; IP {$ipPrikaz}
-    </td></tr>
+<tr><td style="border-top:1px solid #E8E6E3;padding:20px 32px;font:400 12px/1.6 Arial,Helvetica,sans-serif;color:#8A8A90;">
+  Poslano s obrasca na <a href="{$web}" style="color:#8A8A90;">bizupteam.hr</a> &nbsp;·&nbsp; IP {$ipPrikaz}
+</td></tr>
 
   </table>
 </td></tr>
@@ -336,7 +344,7 @@ $tekst = implode("\n", [
     $podaci['poruka'],
     '',
     '--',
-    'Poslano s obrasca na ' . WEB . ' · IP ' . $ip,
+    'Poslano s obrasca na ' . WEB . ' · IP ' . $ip . ($jezik === 'en' ? ' · ENGLESKA STRANICA, odgovorite na engleskom' : ''),
 ]);
 
 /* ── Slanje ───────────────────────────────────────────────────────────── */
@@ -376,7 +384,7 @@ function posalji($za, $naslov, $tekst, $html, $odgovorNa = '')
     );
 }
 
-$naslov = 'Novi upit — ' . $podaci['ime']
+$naslov = 'Novi upit' . ($jezik === 'en' ? ' [EN]' : '') . ' | ' . $podaci['ime']
     . ($podaci['tvrtka'] !== '' ? ' (' . $podaci['tvrtka'] . ')' : '')
     . ($podaci['usluga'] !== '' ? ' · ' . $podaci['usluga'] : '');
 
@@ -393,7 +401,60 @@ if (!$poslano) {
 /* ── Automatska potvrda pošiljatelju ──────────────────────────────────── */
 
 if (AUTOODGOVOR) {
-    $potvrdaHtml = <<<HTML
+    if ($jezik === 'en') {
+        $potvrdaHtml = <<<HTML
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>We have received your enquiry</title></head>
+<body style="margin:0;padding:0;background:#F4F2EF;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F2EF;padding:32px 16px;">
+<tr><td align="center">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;">
+    <tr><td style="background:{$tinta};padding:28px 32px;">
+      <div style="font:700 17px/1 Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;">BIZ&nbsp;UP&nbsp;TEAM</div>
+      <div style="height:2px;width:34px;background:{$crvena};margin-top:14px;"></div>
+    </td></tr>
+    <tr><td style="padding:36px 32px 8px;">
+      <div style="font:600 24px/1.3 Arial,Helvetica,sans-serif;color:{$tinta};">Thank you for your enquiry.</div>
+      <div style="font:400 16px/1.65 Arial,Helvetica,sans-serif;color:#3A3A3F;margin-top:16px;">Dear {$naslovIme},<br><br>we have received your enquiry and will get back to you as soon as possible. If it is urgent, call us on <a href="tel:+385916367770" style="color:{$tinta};">{$telefon}</a>.</div>
+    </td></tr>
+    <tr><td style="padding:24px 32px 0;">
+      <div style="font:500 11px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#6B6B70;">Your message</div>
+      <div style="border-left:2px solid #E8E6E3;padding:4px 0 4px 18px;margin-top:14px;font:400 15px/1.65 Arial,Helvetica,sans-serif;color:#6B6B70;">{$porukaHtml}</div>
+    </td></tr>
+    <tr><td style="padding:36px 32px;">
+      <div style="border-top:1px solid #E8E6E3;padding-top:20px;font:400 13px/1.7 Arial,Helvetica,sans-serif;color:#8A8A90;">
+        Biz Up Team d.o.o. · OIB {$oib} · <a href="{$web}" style="color:#8A8A90;">bizupteam.hr</a><br>
+        This is an automatic confirmation, there is no need to reply to it.
+      </div>
+    </td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
+</html>
+HTML;
+
+        $potvrdaTekst = implode("\n", [
+            'Thank you for your enquiry.',
+            '',
+            'Dear ' . $podaci['ime'] . ',',
+            '',
+            'we have received your enquiry and will get back to you as soon as possible.',
+            'If it is urgent, call us on ' . TELEFON . '.',
+            '',
+            'YOUR MESSAGE',
+            '------------',
+            $podaci['poruka'],
+            '',
+            '--',
+            'Biz Up Team d.o.o. · OIB ' . OIB . ' · ' . WEB,
+            'This is an automatic confirmation, there is no need to reply to it.',
+        ]);
+        $potvrdaNaslov = 'We have received your enquiry | ' . MARKA;
+
+    } else {
+        $potvrdaHtml = <<<HTML
 <!doctype html>
 <html lang="hr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vaš upit je zaprimljen</title></head>
@@ -416,7 +477,7 @@ if (AUTOODGOVOR) {
     <tr><td style="padding:36px 32px;">
       <div style="border-top:1px solid #E8E6E3;padding-top:20px;font:400 13px/1.7 Arial,Helvetica,sans-serif;color:#8A8A90;">
         Biz Up Team d.o.o. · OIB {$oib} · <a href="{$web}" style="color:#8A8A90;">bizupteam.hr</a><br>
-        Ovo je automatska potvrda — na nju nije potrebno odgovarati.
+        Ovo je automatska potvrda, na nju nije potrebno odgovarati.
       </div>
     </td></tr>
   </table>
@@ -426,25 +487,27 @@ if (AUTOODGOVOR) {
 </html>
 HTML;
 
-    $potvrdaTekst = implode("\n", [
-        'Hvala na upitu.',
-        '',
-        'Poštovani/a ' . $podaci['ime'] . ',',
-        '',
-        'zaprimili smo vaš upit i javljamo vam se u najkraćem mogućem roku.',
-        'Ako je stvar hitna, nazovite nas na ' . TELEFON . '.',
-        '',
-        'VAŠA PORUKA',
-        '-----------',
-        $podaci['poruka'],
-        '',
-        '--',
-        'Biz Up Team d.o.o. · OIB ' . OIB . ' · ' . WEB,
-        'Ovo je automatska potvrda — na nju nije potrebno odgovarati.',
-    ]);
+        $potvrdaTekst = implode("\n", [
+            'Hvala na upitu.',
+            '',
+            'Poštovani/a ' . $podaci['ime'] . ',',
+            '',
+            'zaprimili smo vaš upit i javljamo vam se u najkraćem mogućem roku.',
+            'Ako je stvar hitna, nazovite nas na ' . TELEFON . '.',
+            '',
+            'VAŠA PORUKA',
+            '-----------',
+            $podaci['poruka'],
+            '',
+            '--',
+            'Biz Up Team d.o.o. · OIB ' . OIB . ' · ' . WEB,
+            'Ovo je automatska potvrda, na nju nije potrebno odgovarati.',
+        ]);
+        $potvrdaNaslov = 'Zaprimili smo vaš upit | ' . MARKA;
+    }
 
     // Neuspjela potvrda ne smije srušiti upit koji je već stigao.
-    @posalji($podaci['email'], 'Zaprimili smo vaš upit — ' . MARKA, $potvrdaTekst, $potvrdaHtml);
+    @posalji($podaci['email'], $potvrdaNaslov, $potvrdaTekst, $potvrdaHtml);
 }
 
 odgovor(200, ['ok' => true]);

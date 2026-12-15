@@ -56,6 +56,10 @@ try {
   }
 }
 
+/* Next uz 404.html izveze i mapu 404/, koja bi na hostingu bila obična stranica
+   sa statusom 200. Apache koristi samo 404.html. */
+for (const dir of ["404", "_not-found"]) rmSync(join(out, dir), { recursive: true, force: true });
+
 /* ── Datoteke za hosting ─────────────────────────────────────────────── */
 for (const name of ["upiti.php", ".htaccess"]) {
   cpSync(join(root, "deploy", name), join(out, name));

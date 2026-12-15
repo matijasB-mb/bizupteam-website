@@ -5,7 +5,7 @@ import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { contactEndpoint } from "@/lib/endpoint";
 import { contact } from "@/lib/site";
-import { usluge } from "@/lib/usluge";
+import { path, type Lang } from "@/lib/i18n";
 
 type Field = "ime" | "tvrtka" | "email" | "telefon" | "usluga" | "poruka";
 type Errors = Partial<Record<Field, string>>;
@@ -13,12 +13,72 @@ type Status = "idle" | "sending" | "sent" | "failed";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
+const copy = {
+  hr: {
+    name: "Ime i prezime",
+    company: "Tvrtka",
+    email: "E-mail",
+    phone: "Telefon",
+    service: "Vrsta usluge",
+    choose: "Odaberite…",
+    other: "Ostalo",
+    message: "Poruka",
+    placeholder: "Čime se bavite i što tražite?",
+    submit: "Pošaljite upit",
+    sending: "Šaljem…",
+    note: "Podatke koristimo isključivo za odgovor na vaš upit.",
+    privacy: "Izjava o privatnosti",
+    honeypot: "Ne ispunjavajte ovo polje",
+    sentLabel: "Upit zaprimljen",
+    sentTitle: "Hvala. Javljamo vam se u najkraćem mogućem roku.",
+    sentUrgent: "Ako je hitno, nazovite nas na",
+    errName: "Unesite ime i prezime.",
+    errEmail: "Unesite ispravnu e-mail adresu.",
+    errMessage: "Napišite nam nekoliko rečenica o upitu.",
+    errCheck: "Provjerite unesene podatke i pokušajte ponovno.",
+    errLimit: "Previše pokušaja. Pokušajte ponovno za nekoliko minuta.",
+    errNetwork: (mail: string) => `Slanje nije uspjelo. Provjerite vezu ili nam pišite na ${mail}.`,
+    errServer: (mail: string) => `Slanje trenutno nije uspjelo. Pokušajte ponovno ili nam pišite na ${mail}.`,
+    errOff: (mail: string, phone: string) =>
+      `Slanje obrasca još nije aktivirano. Javite nam se izravno na ${mail} ili ${phone}.`,
+  },
+  en: {
+    name: "Full name",
+    company: "Company",
+    email: "E-mail",
+    phone: "Phone",
+    service: "Type of service",
+    choose: "Choose…",
+    other: "Other",
+    message: "Message",
+    placeholder: "What does your company do and what are you looking for?",
+    submit: "Send enquiry",
+    sending: "Sending…",
+    note: "We use your details only to reply to your enquiry.",
+    privacy: "Privacy policy",
+    honeypot: "Do not fill in this field",
+    sentLabel: "Enquiry received",
+    sentTitle: "Thank you. We will get back to you as soon as possible.",
+    sentUrgent: "If it is urgent, call us on",
+    errName: "Please enter your full name.",
+    errEmail: "Please enter a valid e-mail address.",
+    errMessage: "Please write a few sentences about your enquiry.",
+    errCheck: "Please check the details you entered and try again.",
+    errLimit: "Too many attempts. Please try again in a few minutes.",
+    errNetwork: (mail: string) => `Sending failed. Check your connection or write to us at ${mail}.`,
+    errServer: (mail: string) => `Sending failed just now. Please try again or write to us at ${mail}.`,
+    errOff: (mail: string, phone: string) =>
+      `The form is not active yet. Please contact us directly at ${mail} or ${phone}.`,
+  },
+};
+
 /** Mirrors the server's rules so people see problems before a round trip. */
-function validate(v: Record<Field, string>): Errors {
+function validate(v: Record<Field, string>, lang: Lang): Errors {
+  const T = copy[lang];
   const errors: Errors = {};
-  if (v.ime.trim().length < 2) errors.ime = "Unesite ime i prezime.";
-  if (!EMAIL.test(v.email.trim())) errors.email = "Unesite ispravnu e-mail adresu.";
-  if (v.poruka.trim().length < 10) errors.poruka = "Napišite nam nekoliko rečenica o upitu.";
+  if (v.ime.trim().length < 2) errors.ime = T.errName;
+  if (!EMAIL.test(v.email.trim())) errors.email = T.errEmail;
+  if (v.poruka.trim().length < 10) errors.poruka = T.errMessage;
   return errors;
 }
 
@@ -36,12 +96,18 @@ const fieldBase =
  * is otherwise byte-for-byte the form it always was.
  */
 export default function ContactForm({
+  lang,
   withService = false,
   defaultService,
+  serviceOptions = [],
 }: {
+  lang: Lang;
   withService?: boolean;
   defaultService?: string;
+  /** Nazivi usluga za izbornik; dolaze s poslužitelja da podaci o uređajima ne idu u preglednik. */
+  serviceOptions?: readonly string[];
 }) {
+  const T = copy[lang];
   const uid = useId();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
@@ -61,7 +127,7 @@ export default function ContactForm({
       poruka: String(raw.get("poruka") ?? ""),
     };
 
-    const found = validate(values);
+    const found = validate(values, lang);
     if (Object.keys(found).length > 0) {
       setErrors(found);
       setStatus("idle");
@@ -78,7 +144,7 @@ export default function ContactForm({
       const response = await fetch(contactEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, website: String(raw.get("website") ?? "") }),
+        body: JSON.stringify({ ...values, jezik: lang, website: String(raw.get("website") ?? "") }),
       });
 
       const result = await response.json().catch(() => ({}));
@@ -89,16 +155,29 @@ export default function ContactForm({
         return;
       }
 
-      if (result.errors) setErrors(result.errors as Errors);
+      /* Poruke se uvijek slažu ovdje, na jeziku posjetitelja: poslužitelj zna
+         samo koje je polje neispravno, a ne kojim jezikom to treba reći. */
+      if (result.errors) {
+        const fieldText: Errors = { ime: T.errName, email: T.errEmail, poruka: T.errMessage };
+        setErrors(
+          Object.fromEntries(
+            Object.keys(result.errors).map((k) => [k, fieldText[k as Field] ?? T.errCheck]),
+          ) as Errors,
+        );
+      }
       setStatus("failed");
       setNotice(
-        typeof result.message === "string"
-          ? result.message
-          : "Provjerite unesene podatke i pokušajte ponovno.",
+        response.status === 429
+          ? T.errLimit
+          : result.unconfigured
+            ? T.errOff(contact.email, contact.phone)
+            : response.status >= 500
+              ? T.errServer(contact.email)
+              : T.errCheck,
       );
     } catch {
       setStatus("failed");
-      setNotice(`Slanje nije uspjelo. Provjerite vezu ili nam pišite na ${contact.email}.`);
+      setNotice(T.errNetwork(contact.email));
     }
   }
 
@@ -110,12 +189,10 @@ export default function ContactForm({
         role="status"
         className="flex h-full min-h-[22rem] flex-col justify-center border-l-2 border-[var(--red-on-dark)] pl-8"
       >
-        <p className="t-label text-[var(--red-on-dark)]">Upit zaprimljen</p>
-        <p className="t-h3 mt-5 max-w-[24ch] text-white">
-          Hvala. Javljamo vam se u najkraćem mogućem roku.
-        </p>
+        <p className="t-label text-[var(--red-on-dark)]">{T.sentLabel}</p>
+        <p className="t-h3 mt-5 max-w-[24ch] text-white">{T.sentTitle}</p>
         <p className="mt-4 max-w-[38ch] text-white/50">
-          Ako je hitno, nazovite nas na{" "}
+          {T.sentUrgent}{" "}
           <a
             href={contact.phoneHref}
             className="tabular-nums text-white underline underline-offset-4 hover:text-[var(--red-on-dark)]"
@@ -132,21 +209,21 @@ export default function ContactForm({
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
       {/* Honeypot — off-screen, never announced, never tabbable */}
       <div aria-hidden="true" className="absolute left-[-9999px] top-0 h-0 w-0 overflow-hidden">
-        <label htmlFor={`${uid}-website`}>Ne ispunjavajte ovo polje</label>
+        <label htmlFor={`${uid}-website`}>{T.honeypot}</label>
         <input id={`${uid}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="grid gap-8 sm:grid-cols-2">
-        <TextField uid={uid} name="ime" label="Ime i prezime" autoComplete="name" required error={errors.ime} disabled={busy} />
-        <TextField uid={uid} name="tvrtka" label="Tvrtka" autoComplete="organization" disabled={busy} />
-        <TextField uid={uid} name="email" label="E-mail" type="email" inputMode="email" autoComplete="email" required error={errors.email} disabled={busy} />
-        <TextField uid={uid} name="telefon" label="Telefon" type="tel" inputMode="tel" autoComplete="tel" disabled={busy} />
+        <TextField uid={uid} name="ime" label={T.name} autoComplete="name" required error={errors.ime} disabled={busy} />
+        <TextField uid={uid} name="tvrtka" label={T.company} autoComplete="organization" disabled={busy} />
+        <TextField uid={uid} name="email" label={T.email} type="email" inputMode="email" autoComplete="email" required error={errors.email} disabled={busy} />
+        <TextField uid={uid} name="telefon" label={T.phone} type="tel" inputMode="tel" autoComplete="tel" disabled={busy} />
       </div>
 
       {withService && (
         <div>
           <label htmlFor={`${uid}-usluga`} className="t-label block text-white/55">
-            Vrsta usluge
+            {T.service}
           </label>
           <select
             id={`${uid}-usluga`}
@@ -160,18 +237,18 @@ export default function ContactForm({
               backgroundSize: "10px 7px",
             }}
           >
-            <option value="">Odaberite…</option>
-            {usluge.map((u) => (
-              <option key={u.slug} value={u.nav}>{u.nav}</option>
+            <option value="">{T.choose}</option>
+            {serviceOptions.map((name) => (
+              <option key={name} value={name}>{name}</option>
             ))}
-            <option value="Ostalo">Ostalo</option>
+            <option value="Ostalo">{T.other}</option>
           </select>
         </div>
       )}
 
       <div>
         <label htmlFor={`${uid}-poruka`} className="t-label block text-white/55">
-          Poruka <span className="text-[var(--red-on-dark)]">*</span>
+          {T.message} <span className="text-[var(--red-on-dark)]">*</span>
         </label>
         <textarea
           id={`${uid}-poruka`}
@@ -181,7 +258,7 @@ export default function ContactForm({
           disabled={busy}
           aria-invalid={Boolean(errors.poruka)}
           aria-describedby={errors.poruka ? `${uid}-poruka-err` : undefined}
-          placeholder="Čime se bavite i što tražite?"
+          placeholder={T.placeholder}
           className={`${fieldBase} mt-3 resize-y ${errors.poruka ? "border-[var(--red-on-dark)]" : ""}`}
         />
         {errors.poruka && (
@@ -193,15 +270,15 @@ export default function ContactForm({
 
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <Button type="submit" variant="solid" tone="paper" disabled={busy}>
-          {busy ? "Šaljem…" : "Pošaljite upit"}
+          {busy ? T.sending : T.submit}
         </Button>
         <p className="max-w-[34ch] text-xs leading-relaxed text-white/55">
-          Podatke koristimo isključivo za odgovor na vaš upit.{" "}
+          {T.note}{" "}
           <Link
-            href="/privatnost"
+            href={path("privacy", lang)}
             className="underline underline-offset-2 transition-colors duration-300 hover:text-white"
           >
-            Izjava o privatnosti
+            {T.privacy}
           </Link>
         </p>
       </div>

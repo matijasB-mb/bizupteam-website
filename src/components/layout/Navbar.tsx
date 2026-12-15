@@ -5,10 +5,62 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Wordmark from "@/components/ui/Wordmark";
 import { pauseScroll, resumeScroll } from "@/lib/smoothScroll";
-import { contact, nav } from "@/lib/site";
-import { grupe, uslugeUGrupi } from "@/lib/usluge";
+import { getSite, getUsluge } from "@/lib/content";
+import { path, switchPath, type Lang } from "@/lib/i18n";
+import { contact } from "@/lib/site";
+import { ui } from "@/lib/text";
 
 const BAR_HEIGHT = 72;
+
+const copy = {
+  hr: {
+    homeAria: "Biz Up Team | početna",
+    main: "Glavna navigacija",
+    mobile: "Mobilna navigacija",
+    solutions: "Naša rješenja",
+    solutionsLead: "Odaberite rješenje koje odgovara potrebama vašeg poslovanja.",
+    allServices: "Sve usluge",
+    cta: "Kontaktirajte nas",
+    openMenu: "Otvori izbornik",
+    closeMenu: "Zatvori izbornik",
+  },
+  en: {
+    homeAria: "Biz Up Team | home",
+    main: "Main navigation",
+    mobile: "Mobile navigation",
+    solutions: "Our solutions",
+    solutionsLead: "Choose the solution that fits the needs of your business.",
+    allServices: "All services",
+    cta: "Contact us",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+  },
+} satisfies Record<Lang, Record<string, string>>;
+
+/** HR · EN. Idu na istu stranicu na drugom jeziku; običan <a> jer se mijenja
+    cijeli dokument (drugačiji <html lang>), pa client-side navigacija ne bi
+    ništa uštedjela. */
+function LangSwitch({ lang, pathname, className = "" }: { lang: Lang; pathname: string; className?: string }) {
+  const other: Lang = lang === "hr" ? "en" : "hr";
+  const t = ui[lang];
+  return (
+    <span className={`inline-flex items-center gap-2 text-[0.8125rem] font-medium tracking-[0.14em] ${className}`}>
+      <span aria-current="true" lang={lang} className="opacity-100">
+        {t.current}
+      </span>
+      <span aria-hidden="true" className="opacity-35">·</span>
+      <a
+        href={switchPath(pathname, other)}
+        hrefLang={other}
+        lang={other}
+        aria-label={t.switchTo}
+        className="opacity-55 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100"
+      >
+        {t.other}
+      </a>
+    </span>
+  );
+}
 
 function Chevron({ className = "" }: { className?: string }) {
   return (
@@ -29,8 +81,15 @@ function ItemArrow() {
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ lang }: { lang: Lang }) {
   const pathname = usePathname();
+  const { nav } = getSite(lang);
+  const { grupe, uslugeUGrupi } = getUsluge(lang);
+  const T = copy[lang];
+  const homeHref = path("home", lang);
+  const servicesHref = path("services", lang);
+  const contactHref = path("contact", lang);
+  const here = pathname.endsWith("/") ? pathname : `${pathname}/`;
   const headerRef = useRef<HTMLElement>(null);
 
   const overHero = useRef(true);
@@ -42,9 +101,8 @@ export default function Navbar() {
   const closeTimer = useRef<number | null>(null);
 
   const isActive = useCallback(
-    (href: string) =>
-      href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"),
-    [pathname],
+    (href: string) => (href === homeHref ? here === href : here.startsWith(href)),
+    [here, homeHref],
   );
 
   /* Bar treatment is written straight onto the DOM: it changes on every scroll
@@ -135,18 +193,19 @@ export default function Navbar() {
         className="group/nav fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] bg-[var(--paper)]/92 text-[var(--ink)] backdrop-blur-md transition-[background-color,border-color,color] duration-500 ease-out supports-[backdrop-filter]:bg-[var(--paper)]/78 data-[theme=dark]:border-white/10 data-[theme=dark]:bg-transparent data-[theme=dark]:text-white data-[theme=dark]:backdrop-blur-none data-[theme=dark]:supports-[backdrop-filter]:bg-transparent"
       >
         <div className="shell flex h-[72px] items-center justify-between gap-6">
-          <Link href="/" aria-label="Biz Up Team — početna" className="-my-3 shrink-0 py-3">
+          <Link href={homeHref} aria-label={T.homeAria} className="-my-3 shrink-0 py-3">
             <Wordmark />
           </Link>
 
-          <nav aria-label="Glavna navigacija" className="hidden items-center gap-9 lg:flex">
+          <nav aria-label={T.main} className="hidden items-center gap-9 lg:flex">
             {nav.map((item) => {
-              if (item.href !== "/usluge") {
-                const active = isActive(item.href);
+              const itemHref = path(item.key, lang);
+              if (item.key !== "services") {
+                const active = isActive(itemHref);
                 return (
                   <Link
-                    key={item.href}
-                    href={item.href}
+                    key={item.key}
+                    href={itemHref}
                     aria-current={active ? "page" : undefined}
                     className={`${linkBase} ${active ? linkActive : ""}`}
                   >
@@ -162,10 +221,10 @@ export default function Navbar() {
               }
 
               /* ── Usluge: trigger + panel ── */
-              const active = isActive("/usluge");
+              const active = isActive(servicesHref);
               return (
                 <div
-                  key={item.href}
+                  key={item.key}
                   className="relative"
                   onMouseEnter={openServices}
                   onMouseLeave={scheduleClose}
@@ -175,7 +234,7 @@ export default function Navbar() {
                   }}
                 >
                   <Link
-                    href="/usluge"
+                    href={servicesHref}
                     aria-expanded={servicesOpen}
                     aria-current={active ? "page" : undefined}
                     className={`${linkBase} ${active ? linkActive : ""} inline-flex items-center gap-2`}
@@ -215,17 +274,17 @@ export default function Navbar() {
                         <div className="col-span-4 border-r border-[var(--line)] bg-[var(--paper-warm)] p-7">
                           <span className="t-label inline-flex items-center gap-3 text-[var(--muted)]">
                             <span aria-hidden="true" className="h-px w-6 bg-[var(--red)]" />
-                            Naša rješenja
+                            {T.solutions}
                           </span>
                           <p className="mt-5 text-[0.9375rem] leading-relaxed text-[var(--text-2)]">
-                            Odaberite rješenje koje odgovara potrebama vašeg poslovanja.
+                            {T.solutionsLead}
                           </p>
                           <Link
-                            href="/usluge"
+                            href={servicesHref}
                             onClick={closeAll}
                             className="mt-6 inline-flex items-center gap-2 text-[0.875rem] font-medium text-[var(--ink)] transition-colors duration-300 hover:text-[var(--red-on-light)]"
                           >
-                            Sve usluge
+                            {T.allServices}
                             <span aria-hidden="true">→</span>
                           </Link>
                         </div>
@@ -236,8 +295,8 @@ export default function Navbar() {
                               <p className="t-label px-5 pb-1 pt-2 text-[var(--muted)]">{g.label}</p>
                               <ul>
                                 {uslugeUGrupi(g.id).map((u) => {
-                                  const href = `/usluge/${u.slug}`;
-                                  const on = pathname === href;
+                                  const href = path(u.slug, lang);
+                                  const on = here === href;
                                   return (
                                     <li key={u.slug}>
                                       <Link
@@ -285,12 +344,17 @@ export default function Navbar() {
             >
               {contact.phone}
             </a>
+            <LangSwitch
+              lang={lang}
+              pathname={pathname}
+              className="text-[var(--text-2)] group-data-[theme=dark]/nav:text-white/80"
+            />
             <Link
-              href="/kontakt"
+              href={contactHref}
               data-grow=""
-            className="rounded-full bg-[var(--ink)] px-5 py-2.5 text-[0.9375rem] font-medium leading-none text-white transition-colors duration-300 hover:bg-[var(--red)] group-data-[theme=dark]/nav:bg-white group-data-[theme=dark]/nav:text-[var(--ink)] group-data-[theme=dark]/nav:hover:bg-[var(--red)] group-data-[theme=dark]/nav:hover:text-white"
+              className="rounded-full bg-[var(--ink)] px-5 py-2.5 text-[0.9375rem] font-medium leading-none text-white transition-colors duration-300 hover:bg-[var(--red)] group-data-[theme=dark]/nav:bg-white group-data-[theme=dark]/nav:text-[var(--ink)] group-data-[theme=dark]/nav:hover:bg-[var(--red)] group-data-[theme=dark]/nav:hover:text-white"
             >
-              Kontaktirajte nas
+              {T.cta}
             </Link>
           </div>
 
@@ -299,7 +363,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Zatvori izbornik" : "Otvori izbornik"}
+            aria-label={open ? T.closeMenu : T.openMenu}
             className="-mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
           >
             <span className="relative block h-3 w-6">
@@ -313,20 +377,21 @@ export default function Navbar() {
       {/* ── Mobile sheet ─────────────────────────────────────────────── */}
       <div id="mobile-menu" hidden={!open} className="fixed inset-0 z-40 bg-[var(--ink)] lg:hidden">
         <div className="shell flex h-full flex-col justify-between overflow-y-auto pt-[72px] pb-10">
-          <nav aria-label="Mobilna navigacija" className="flex flex-col pt-8">
+          <nav aria-label={T.mobile} className="flex flex-col pt-8">
             {nav.map((item, i) => {
               const idx = String(i + 1).padStart(2, "0");
+              const itemHref = path(item.key, lang);
 
-              if (item.href !== "/usluge") {
+              if (item.key !== "services") {
                 return (
                   <Link
-                    key={item.href}
-                    href={item.href}
+                    key={item.key}
+                    href={itemHref}
                     onClick={closeAll}
                     className="group flex items-baseline gap-4 border-b border-white/10 py-5 text-white"
                   >
                     <span className="t-label w-6 text-white/55">{idx}</span>
-                    <span className={`t-h3 transition-colors duration-300 group-hover:text-[var(--red-on-dark)] ${isActive(item.href) ? "text-[var(--red-on-dark)]" : ""}`}>
+                    <span className={`t-h3 transition-colors duration-300 group-hover:text-[var(--red-on-dark)] ${isActive(itemHref) ? "text-[var(--red-on-dark)]" : ""}`}>
                       {item.label}
                     </span>
                   </Link>
@@ -334,7 +399,7 @@ export default function Navbar() {
               }
 
               return (
-                <div key={item.href} className="border-b border-white/10">
+                <div key={item.key} className="border-b border-white/10">
                   <button
                     type="button"
                     onClick={() => setMobileServices((v) => !v)}
@@ -343,7 +408,7 @@ export default function Navbar() {
                     className="flex w-full items-baseline gap-4 py-5 text-left text-white"
                   >
                     <span className="t-label w-6 text-white/55">{idx}</span>
-                    <span className={`t-h3 flex-1 ${isActive("/usluge") ? "text-[var(--red-on-dark)]" : ""}`}>
+                    <span className={`t-h3 flex-1 ${isActive(servicesHref) ? "text-[var(--red-on-dark)]" : ""}`}>
                       {item.label}
                     </span>
                     <Chevron className={`mb-1 transition-transform duration-300 ${mobileServices ? "rotate-180" : ""}`} />
@@ -355,11 +420,11 @@ export default function Navbar() {
                     className="pb-3 pl-10"
                   >
                     <Link
-                      href="/usluge"
+                      href={servicesHref}
                       onClick={closeAll}
                       className="block border-t border-white/10 py-3.5 text-[0.9375rem] text-white/80 transition-colors duration-300 hover:text-white"
                     >
-                      Sve usluge
+                      {T.allServices}
                     </Link>
                     {grupe.map((g) => (
                       <div key={g.id}>
@@ -369,10 +434,10 @@ export default function Navbar() {
                         {uslugeUGrupi(g.id).map((u) => (
                           <Link
                             key={u.slug}
-                            href={`/usluge/${u.slug}`}
+                            href={path(u.slug, lang)}
                             onClick={closeAll}
                             className={`block py-3 text-[0.9375rem] transition-colors duration-300 hover:text-white ${
-                              pathname === `/usluge/${u.slug}` ? "text-[var(--red-on-dark)]" : "text-white/80"
+                              here === path(u.slug, lang) ? "text-[var(--red-on-dark)]" : "text-white/80"
                             }`}
                           >
                             {u.nav}
@@ -392,13 +457,14 @@ export default function Navbar() {
             </a>
             <a href={contact.emailHref} onClick={closeAll} className="text-white/60">{contact.email}</a>
             <Link
-              href="/kontakt"
+              href={contactHref}
               onClick={closeAll}
               data-grow=""
-            className="rounded-full mt-3 inline-flex items-center justify-center bg-white px-6 py-4 font-medium text-[var(--ink)]"
+              className="mt-3 inline-flex items-center justify-center rounded-full bg-white px-6 py-4 font-medium text-[var(--ink)]"
             >
-              Kontaktirajte nas
+              {T.cta}
             </Link>
+            <LangSwitch lang={lang} pathname={pathname} className="mt-4 text-white/80" />
           </div>
         </div>
       </div>

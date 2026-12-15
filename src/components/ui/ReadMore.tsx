@@ -1,6 +1,8 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
+import type { Lang } from "@/lib/i18n";
+import { ui } from "@/lib/text";
 
 /**
  * Collapses long copy on a phone behind a "Pročitaj više" control.
@@ -12,10 +14,12 @@ import { useId, useState, type ReactNode } from "react";
  * still there for screen readers (the button reports aria-expanded).
  */
 export default function ReadMore({
+  lang,
   children,
   fade = "var(--paper)",
   collapsed = "7.5rem",
 }: {
+  lang: Lang;
   children: ReactNode;
   /** Page colour behind the text, so the fade melts into it. */
   fade?: string;
@@ -52,7 +56,7 @@ export default function ReadMore({
         onClick={() => setOpen((v) => !v)}
         className="group mt-5 inline-flex items-center gap-2.5 border-b border-[var(--line-strong)] pb-1.5 text-[0.9375rem] font-medium transition-colors duration-300 hover:border-[var(--red)] hover:text-[var(--red-on-light)] md:hidden"
       >
-        {open ? "Prikaži manje" : "Pročitaj više"}
+        {open ? ui[lang].readLess : ui[lang].readMore}
         <span
           aria-hidden="true"
           className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}

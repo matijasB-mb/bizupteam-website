@@ -2,6 +2,16 @@
 
 **Zadnje ažurirano:** 26.10.2026. — priprema za produkciju (bizupteam.hr)
 
+## 14.12.2026. — SEO/GEO pregled i test e-maila
+
+- Naslovi i oznake koriste " | "; duge crtice maknute iz svog vidljivog teksta i meta opisa.
+- Provjera izvoza (naslovi, opisi, canonical, OG/Twitter, H1 i redoslijed naslova,
+  alt, JSON-LD, interne poveznice, sitemap): 0 problema.
+- `upiti.php`: 24 testa s pravim PHP `mail()` prema lokalnom SMTP-u, sve prolazi.
+  Stvarna isporuka na info@ i dalje čeka hosting, SPF i Email Routing (DEPLOY.md).
+- Otvoreno: tekst "Fleksibilni modeli najma ... bez dugoročne obveze" protivi se
+  ugovoru od 24 mjeseca na paketima (pitati klijenta).
+
 ## Produkcija
 
 Objava na MyDataKnox: vidi **DEPLOY.md** (`npm run build:static` → `bizupteam-hosting.zip`).
@@ -177,3 +187,19 @@ stilove i geometriju. **Treba pogledati stranicu očima prije slanja klijentu.**
 - Bez personaliziranih QR kodova; jedan zajednički QR na naslovnicu
 - Četiri paketa, ne tri — klijentove stvarne brojke iz bilješki imaju četiri
 - Bez animacijske biblioteke — IntersectionObserver i CSS su dovoljni i brži
+
+## Engleska inačica (15.12.2026.)
+
+Cijela stranica postoji i na engleskom, pod `/en/`. Hrvatski URL-ovi se nisu promijenili.
+
+- **Arhitektura:** dvije route grupe, `src/app/(hr)` i `src/app/(en)/en`, svaka s vlastitim korijenskim layoutom (`<html lang>` je točan već u poslanom HTML-u). Zajednički sastav je `SiteShell`. 404 je `global-not-found.tsx` (dvojezična).
+- **Sadržaj:** stranice su zajednički prikazi u `src/views/`, tekst po jeziku u `copy = { hr, en }`. Podaci: `site.ts` / `site.en.ts`, `usluge.ts` / `usluge.en.ts`; `content.ts` provjerava da engleska datoteka ima iste izvoze kao hrvatska (inače build ne prolazi).
+- **Adrese:** `src/lib/i18n.ts` (hr ↔ en). Slugovi su britanski engleski: `/en/services/a3-colour/` itd.
+- **SEO:** hreflang hr/en/x-default na svakoj stranici i u sitemapu (28 URL-ova), canonical po jeziku, `og-en.png`, engleski dio u `llms.txt`.
+- **Obrazac:** šalje `jezik`. Poruke grešaka slaže preglednik na jeziku posjetitelja; `upiti.php` i `/api/kontakt` označavaju upit `[EN]`, a kupac dobiva potvrdu na engleskom.
+- **Prekidač jezika** (HR · EN) u navigaciji vodi na istu stranicu na drugom jeziku.
+- **Pravni tekstovi** na engleskom imaju napomenu da vrijedi hrvatska inačica. Treba ih pregledati pravnik, kao i hrvatske.
+
+Provjere: SEO audit 0 problema, i18n audit (lang, hreflang uzajamnost, curenje jezika, interne poveznice) 0 problema, 14 engleskih stranica na 360 px bez preljeva, 14/14 testova engleske e-mail potvrde i 24/24 starih testova.
+
+Otvoreno: tvrdnja "najam bez dugoročne obveze" na stranici najma proturječi ugovoru od 24 mjeseca (isto na oba jezika).

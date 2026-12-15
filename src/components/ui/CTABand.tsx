@@ -1,7 +1,13 @@
 import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
 import AmbientFlow from "@/components/ui/AmbientFlow";
+import { path, type Lang } from "@/lib/i18n";
 import { contact } from "@/lib/site";
+
+const copy = {
+  hr: { cta: "Kontaktirajte nas", orCall: "ili nazovite" },
+  en: { cta: "Contact us", orCall: "or call" },
+};
 
 /**
  * The closing statement every internal page ends on. One shared component so
@@ -9,16 +15,21 @@ import { contact } from "@/lib/site";
  * line rather than repeating a generic call to action.
  */
 export default function CTABand({
+  lang,
   title,
   lead,
-  primary = { label: "Kontaktirajte nas", href: "/kontakt" },
+  primary,
   secondaryPhone = true,
 }: {
+  lang: Lang;
   title: string;
   lead?: string;
   primary?: { label: string; href: string };
   secondaryPhone?: boolean;
 }) {
+  const T = copy[lang];
+  const action = primary ?? { label: T.cta, href: path("contact", lang) };
+
   return (
     <section className="section relative overflow-hidden bg-[var(--ink)] text-white">
       <AmbientFlow tone="dark" variant="quiet" />
@@ -33,11 +44,11 @@ export default function CTABand({
 
             <div className="flex flex-col items-start gap-5 lg:col-span-4 lg:col-start-9 lg:items-end lg:justify-end">
               <Link
-                href={primary.href}
+                href={action.href}
                 data-grow=""
             className="rounded-full group inline-flex items-center gap-2.5 bg-white px-6 py-3.5 text-[0.9375rem] font-medium leading-none text-[var(--ink)] transition-colors duration-300 hover:bg-[var(--red)] hover:text-white"
               >
-                {primary.label}
+                {action.label}
                 <svg
                   width="15" height="10" viewBox="0 0 15 10" fill="none" aria-hidden="true"
                   className="transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none"
@@ -51,7 +62,7 @@ export default function CTABand({
                   href={contact.phoneHref}
                   className="text-[0.9375rem] tabular-nums text-white/55 transition-colors duration-300 hover:text-white"
                 >
-                  ili nazovite {contact.phone}
+                  {T.orCall} {contact.phone}
                 </a>
               )}
             </div>

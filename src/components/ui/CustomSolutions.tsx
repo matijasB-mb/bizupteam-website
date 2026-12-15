@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
-import { custom } from "@/lib/usluge";
+import { getUsluge } from "@/lib/content";
+import { path, type Lang } from "@/lib/i18n";
 
 /**
  * "Custom rješenja" — the counterweight to a short device list.
@@ -15,12 +16,16 @@ import { custom } from "@/lib/usluge";
  * `variant="note"` is the one-line version that sits under a device list.
  */
 export default function CustomSolutions({
+  lang,
   variant = "band",
   tone = "light",
 }: {
+  lang: Lang;
   variant?: "band" | "note";
   tone?: "light" | "dark";
 }) {
+  const { custom } = getUsluge(lang);
+  const contactHref = path("contact", lang);
   const dark = tone === "dark";
 
   if (variant === "note") {
@@ -39,7 +44,7 @@ export default function CustomSolutions({
             {custom.kratko}
           </p>
           <Link
-            href="/kontakt"
+            href={contactHref}
             className={`group inline-flex shrink-0 items-center gap-2.5 border-b pb-1.5 text-[0.9375rem] font-medium transition-colors duration-300 ${
               dark
                 ? "border-white/25 text-white hover:border-[var(--red-on-dark)] hover:text-[var(--red-on-dark)]"
@@ -71,8 +76,9 @@ export default function CustomSolutions({
                 {custom.tekst}
               </p>
               <Link
-                href="/kontakt"
-                className={`group mt-8 inline-flex items-center gap-2.5 px-6 py-3.5 text-[0.9375rem] font-medium leading-none transition-colors duration-300 ${
+                href={contactHref}
+                data-grow=""
+                className={`group mt-8 inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[0.9375rem] font-medium leading-none transition-colors duration-300 ${
                   dark
                     ? "bg-white text-[var(--ink)] hover:bg-[var(--red)] hover:text-white"
                     : "bg-[var(--ink)] text-white hover:bg-[var(--red)]"

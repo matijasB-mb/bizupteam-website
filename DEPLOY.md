@@ -94,3 +94,7 @@ Promjena u kodu → `npm run build:static` → ponovno uploadati ZIP i Extract
 Dodati domenu u Vercel projekt. Ništa drugo se ne mijenja: canonical, sitemap
 i robots već koriste `bizupteam.hr`, a `noindex` vrijedi samo za `*.vercel.app`.
 Obrazac tada traži `RESEND_API_KEY` i verificiranu domenu (vidi README).
+
+## Engleska inačica
+
+`bizupteam-hosting.zip` već sadrži `/en/`. Nema dodatnih koraka: kosa crta na kraju adresa (`/en/about-us/`) radi bez rewrite pravila, kao i hrvatske stranice. Nakon objave provjeri `https://bizupteam.hr/en/`, `https://bizupteam.hr/en/contact/` i da prekidač EN | HR vodi na istu stranicu na drugom jeziku. Testni upit s engleske stranice treba stići označen `[EN]`, a pošiljatelj dobiti potvrdu na engleskom.

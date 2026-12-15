@@ -61,6 +61,8 @@ type Payload = {
   telefon: string;
   usluga: string;
   poruka: string;
+  /** Jezik stranice s koje je upit poslan; samo označava obavijest. */
+  jezik: "hr" | "en";
 };
 
 function validate(body: Record<string, unknown>) {
@@ -71,6 +73,7 @@ function validate(body: Record<string, unknown>) {
     telefon: clean(body.telefon, 40),
     usluga: clean(body.usluga, 60),
     poruka: clean(body.poruka, 4000),
+    jezik: body.jezik === "en" ? "en" : "hr",
   };
 
   const errors: Partial<Record<keyof Payload, string>> = {};
@@ -96,10 +99,10 @@ async function deliver(data: Payload): Promise<boolean> {
 
   const lines = [
     `Ime i prezime: ${data.ime}`,
-    `Tvrtka: ${data.tvrtka || "—"}`,
+    `Tvrtka: ${data.tvrtka || "-"}`,
     `E-mail: ${data.email}`,
-    `Telefon: ${data.telefon || "—"}`,
-    `Usluga: ${data.usluga || "—"}`,
+    `Telefon: ${data.telefon || "-"}`,
+    `Usluga: ${data.usluga || "-"}`,
     "",
     data.poruka,
   ].join("\n");
@@ -114,7 +117,7 @@ async function deliver(data: Payload): Promise<boolean> {
       from,
       to: [to],
       reply_to: data.email,
-      subject: `Upit sa ${site.url.replace("https://", "")} — ${data.ime}`,
+      subject: `Upit${data.jezik === "en" ? " [EN]" : ""} sa ${site.url.replace("https://", "")} | ${data.ime}`,
       text: lines,
     }),
   });

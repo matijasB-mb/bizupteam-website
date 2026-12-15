@@ -1,28 +1,40 @@
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
-import { prednosti } from "@/lib/site";
+import { getSite } from "@/lib/content";
+import type { Lang } from "@/lib/i18n";
+
+const copy = {
+  hr: {
+    label: "Zašto Biz Up",
+    title: "Vaše pogodnosti kao Biz Up partnera",
+    lead: "Ništa od ovoga nije obećanje za budućnost: to je način na koji radimo sa svakim klijentom od prvog dana.",
+  },
+  en: {
+    label: "Why Biz Up",
+    title: "Your benefits as a Biz Up partner",
+    lead: "None of this is a promise for the future: it is how we work with every client from day one.",
+  },
+} satisfies Record<Lang, Record<string, string>>;
 
 /**
  * Four reasons, set as an indexed list rather than icon cards.
  * The numbering is real structure here — it mirrors the four benefits the
  * client already lists on the printed card, in the same order.
  */
-export default function WhyBizUp() {
+export default function WhyBizUp({ lang }: { lang: Lang }) {
+  const T = copy[lang];
+  const { prednosti } = getSite(lang);
+
   return (
     <section id="zasto" className="section bg-[var(--paper)]">
       <div className="shell">
         <Reveal>
           <div className="grid gap-y-8 lg:grid-cols-12 lg:gap-x-16">
             <div className="lg:col-span-5">
-              <SectionLabel>Zašto Biz Up</SectionLabel>
-              <h2 className="t-h2 mt-7 max-w-[15ch]">
-                Vaše pogodnosti kao Biz Up partnera
-              </h2>
+              <SectionLabel>{T.label}</SectionLabel>
+              <h2 className="t-h2 mt-7 max-w-[15ch]">{T.title}</h2>
             </div>
-            <p className="t-lead lg:col-span-6 lg:col-start-7 lg:self-end">
-              Ništa od ovoga nije obećanje za budućnost — to je način na koji
-              radimo sa svakim klijentom od prvog dana.
-            </p>
+            <p className="t-lead lg:col-span-6 lg:col-start-7 lg:self-end">{T.lead}</p>
           </div>
         </Reveal>
 

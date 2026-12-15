@@ -57,6 +57,8 @@ const nextConfig: NextConfig = staticExport
       reactStrictMode: true,
       trailingSlash: true,
       output: "export",
+      // Dva korijenska layouta (hr, en): 404 mora imati vlastiti <html>.
+      experimental: { globalNotFound: true },
       // Apache nema Next optimizator slika, pa datoteke idu kakve jesu.
       images: { unoptimized: true },
       // headers() se na izvozu ne primjenjuje; preuzima ga public/.htaccess.
@@ -65,6 +67,7 @@ const nextConfig: NextConfig = staticExport
       poweredByHeader: false,
       reactStrictMode: true,
       trailingSlash: true,
+      experimental: { globalNotFound: true },
       async headers() {
         return [
           { source: "/:path*", headers: securityHeaders },

@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import type { Lang } from "@/lib/i18n";
+import { ui } from "@/lib/text";
 
 /**
  * Canon product gallery: one large frame plus thumbnails beneath it.
@@ -16,6 +18,7 @@ import { useState } from "react";
  * not carried by colour alone.
  */
 export default function DeviceGallery({
+  lang,
   images,
   alt,
   label,
@@ -24,6 +27,7 @@ export default function DeviceGallery({
   sizes = "(min-width: 1024px) 46vw, 100vw",
   className = "",
 }: {
+  lang: Lang;
   images: readonly string[];
   alt: string;
   label?: string;
@@ -76,7 +80,7 @@ export default function DeviceGallery({
                 type="button"
                 onClick={() => setActive(i)}
                 aria-current={on ? "true" : undefined}
-                aria-label={`Prikaži fotografiju ${i + 1} od ${images.length}`}
+                aria-label={ui[lang].showPhoto(i + 1, images.length)}
                 className={`relative overflow-hidden border-t-2 pt-2 transition-colors duration-300 ${
                   on
                     ? "border-[var(--red)]"
