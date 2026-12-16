@@ -124,7 +124,7 @@ const prijevod: Record<UslugaSlug, Prijevod> = {
     title: "Printer rental",
     metaTitle: "Business printer rental, Osijek and Zagreb",
     metaDescription:
-      "Rent Canon printers without a large upfront investment. Device, service and consumables as agreed | Biz Up Team, Osijek and Zagreb.",
+      "Canon A4 printer rental from €25 a month + VAT, without a large upfront investment. Device, service and toner | Biz Up Team.",
     hero: "A printer without a large upfront investment.",
     heroLead:
       "Choose the device that fits your business and we will take care of the rest.",

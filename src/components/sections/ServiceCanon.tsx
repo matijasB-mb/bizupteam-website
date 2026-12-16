@@ -4,8 +4,6 @@ import Figure from "@/components/ui/Figure";
 import AmbientFlow from "@/components/ui/AmbientFlow";
 import CanonFlow from "@/components/sections/CanonFlow";
 import { ButtonLink } from "@/components/ui/Button";
-import CustomSolutions from "@/components/ui/CustomSolutions";
-import Paketi from "@/components/ui/Paketi";
 import { getSite } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import { images } from "@/lib/site";
@@ -18,7 +16,8 @@ const copy = {
     flowTitle: "Od papira do datoteke koju možete pronaći",
     flowText:
       "Ista oprema koja ispisuje ujedno i skenira. Uz cloud skeniranje i arhiviranje dokument ne ostaje u ladici: završi na mjestu gdje ga za godinu dana i dalje možete naći.",
-    quote: "Zatražite ponudu",
+    price: (from: string) => `Najam A4 printera od ${from} mjesečno + PDV`,
+    prices: "Pogledajte cjenik",
     ghost: "ili nazovite i objasnimo u pet minuta",
   },
   en: {
@@ -28,7 +27,8 @@ const copy = {
     flowTitle: "From paper to a file you can actually find",
     flowText:
       "The same equipment that prints also scans. With cloud scanning and archiving, a document does not stay in a drawer: it ends up where you can still find it a year from now.",
-    quote: "Request a quote",
+    price: (from: string) => `A4 printer rental from ${from} a month + VAT`,
+    prices: "See prices",
     ghost: "or call us and we will explain in five minutes",
   },
 };
@@ -37,7 +37,7 @@ const copy = {
 /** Usluga 02 — Canon. Light, warm ground; the rented device is the subject. */
 export default function ServiceCanon({ lang }: { lang: Lang }) {
   const T = copy[lang];
-  const { canon } = getSite(lang);
+  const { canon, paketi } = getSite(lang);
 
   return (
     <section className="section relative overflow-hidden bg-[var(--paper-warm)]">
@@ -110,21 +110,18 @@ export default function ServiceCanon({ lang }: { lang: Lang }) {
           <CanonFlow lang={lang} />
         </div>
 
-        {/* ── Paketi ─────────────────────────────────────────────── */}
-        <div className="mt-24 sm:mt-32">
-          <Paketi lang={lang} ctaHref="#kontakt" />
-
-          <CustomSolutions lang={lang} variant="note" />
-
-          <Reveal delay={140}>
-            <div className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-              <ButtonLink href="#kontakt">{T.quote}</ButtonLink>
+        {/* ── Cijene stoje gore, ovdje samo put do njih ─────────── */}
+        <Reveal delay={80}>
+          <div className="mt-20 flex flex-col gap-7 border-t border-[var(--line-strong)] pt-10 sm:mt-24 lg:flex-row lg:items-center lg:justify-between">
+            <h3 className="t-h3">{T.price(paketi[0].cijena)}</h3>
+            <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+              <ButtonLink href="#cjenik">{T.prices}</ButtonLink>
               <ButtonLink href="#kontakt" variant="ghost" arrow={false}>
                 {T.ghost}
               </ButtonLink>
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

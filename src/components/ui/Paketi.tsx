@@ -22,8 +22,8 @@ const copy = {
       `${name} paket: ${std}/mj. ili ${a1}/mj. za A1 korisnike`,
     savingLabel: "Ušteda za A1 korisnika",
     saving: (total: number, n: string) => `${total} € kroz ${n} u odnosu na standardnu cijenu`,
-    label: "Paketi najma",
-    title: "Odaberite prema opsegu ispisa",
+    label: "Cjenik najma",
+    title: (from: string) => `Najam A4 printera od ${from} mjesečno`,
     note: "Konačna cijena ovisi o broju uređaja i opsegu ispisa te se potvrđuje u pisanoj ponudi. Uz najam nudimo i kupnju uz servisni ugovor.",
   },
   en: {
@@ -41,8 +41,8 @@ const copy = {
       `${name} package: ${std}/month, or ${a1}/month for A1 customers`,
     savingLabel: "Saving for A1 customers",
     saving: (total: number, n: string) => `€${total} over ${n} compared with the standard price`,
-    label: "Rental packages",
-    title: "Choose by print volume",
+    label: "Rental prices",
+    title: (from: string) => `A4 printer rental from ${from} a month`,
     note: "The final price depends on the number of devices and the print volume, and is confirmed in a written quote. Alongside rental we also offer purchase with a service contract.",
   },
 };
@@ -63,7 +63,7 @@ const copy = {
  */
 
 function Badge({ text }: { text: string }) {
-  return <span className="t-label inline-block bg-[var(--red)] px-2 py-1 text-white">{text}</span>;
+  return <span className="t-label inline-block whitespace-nowrap bg-[var(--red)] px-2 py-1 text-white max-xl:tracking-[0.08em]">{text}</span>;
 }
 
 function Cijena({ value, lang, dark = false }: { value: string; lang: Lang; dark?: boolean }) {
@@ -81,6 +81,41 @@ function Cijena({ value, lang, dark = false }: { value: string; lang: Lang; dark
         {copy[lang].perMonth}
       </span>
     </>
+  );
+}
+
+/** Gumb ispod cijene. Paket putuje s klikom (vidi ContactForm), pa upit
+    stiže s nazivom paketa: na naslovnici kao `data-paket`, na drugoj stranici
+    i u adresi. */
+function Ponuda({
+  p,
+  ctaHref,
+  lang,
+  dark = false,
+}: {
+  p: Paket;
+  ctaHref: string;
+  lang: Lang;
+  dark?: boolean;
+}) {
+  const T = copy[lang];
+  const tone = p.featured
+    ? `bg-[var(--red)] text-white ${dark ? "hover:bg-white hover:text-[var(--ink)]" : "hover:bg-[var(--ink)]"}`
+    : "border border-[var(--line-strong)] text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-white";
+
+  return (
+    <Link
+      href={ctaHref.startsWith("#") ? ctaHref : `${ctaHref}?paket=${p.id}`}
+      data-paket={p.id}
+      data-grow=""
+      className={`flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 py-3 text-[0.875rem] font-medium leading-none transition-colors duration-300 ${tone}`}
+    >
+      {T.quote}
+      <span aria-hidden="true" className="lg:max-xl:hidden">→</span>
+      <span className="sr-only">
+        {T.forPackage} {p.name}
+      </span>
+    </Link>
   );
 }
 
@@ -112,7 +147,7 @@ function Tablica({ ctaHref, lang }: { ctaHref: string; lang: Lang }) {
             <th
               key={p.id}
               scope="col"
-              className={`border-b-2 px-6 pb-5 align-bottom font-normal ${
+              className={`border-b-2 px-4 pb-5 align-top font-normal xl:px-6 ${
                 p.featured
                   ? "border-[var(--red)] bg-[var(--red-wash)]"
                   : "border-[var(--ink)]"
@@ -136,6 +171,27 @@ function Tablica({ ctaHref, lang }: { ctaHref: string; lang: Lang }) {
       </thead>
 
       <tbody>
+        {/* Cijena i gumb stoje prvi: to je ono po što posjetitelj dolazi, a
+            specifikacije čita tek onaj kome cijena odgovara. */}
+        <tr>
+          <th scope="row" className="border-b border-[var(--line-strong)] py-6 pr-6 align-top font-normal">
+            <span className="t-label text-[var(--muted)]">{T.monthlyPrice}</span>
+          </th>
+          {paketi.map((p) => (
+            <td
+              key={p.id}
+              className={`border-b border-[var(--line-strong)] px-4 py-6 align-top xl:px-6 ${p.featured ? "bg-[var(--red-wash)]" : ""}`}
+            >
+              <Cijena value={p.cijena} lang={lang} />
+              <p className="mt-3 mb-5 flex flex-wrap items-baseline gap-x-2 text-[var(--ink)]">
+                <span className="t-label text-[var(--red-on-light)]">{T.a1}</span>
+                <span className="text-[1.125rem] font-semibold tabular-nums">{p.cijenaA1}</span>
+              </p>
+              <Ponuda p={p} ctaHref={ctaHref} lang={lang} />
+            </td>
+          ))}
+        </tr>
+
         {paketRedci.map((redak) => (
           <tr key={redak.k} className="group">
             <th
@@ -157,49 +213,6 @@ function Tablica({ ctaHref, lang }: { ctaHref: string; lang: Lang }) {
           </tr>
         ))}
 
-        <tr>
-          <th scope="row" className="py-6 pr-6 align-top font-normal">
-            <span className="t-label text-[var(--muted)]">{T.monthlyPrice}</span>
-          </th>
-          {paketi.map((p) => (
-            <td
-              key={p.id}
-              className={`px-6 py-6 align-top ${p.featured ? "bg-[var(--red-wash)]" : ""}`}
-            >
-              <Cijena value={p.cijena} lang={lang} />
-            </td>
-          ))}
-        </tr>
-
-        <tr>
-          <th scope="row" className="border-t border-[var(--line)] py-6 pr-6 align-top font-normal">
-            <span className="t-label text-[var(--red-on-light)]">{T.a1}</span>
-          </th>
-          {paketi.map((p) => (
-            <td
-              key={p.id}
-              className={`border-t border-[var(--line)] px-6 py-6 align-top ${p.featured ? "bg-[var(--red-wash)]" : ""}`}
-            >
-              <Cijena value={p.cijenaA1} lang={lang} />
-            </td>
-          ))}
-        </tr>
-
-        <tr>
-          <td className="pt-2" />
-          {paketi.map((p) => (
-            <td key={p.id} className={`px-6 pb-7 pt-2 align-top ${p.featured ? "bg-[var(--red-wash)]" : ""}`}>
-              <Link
-                href={ctaHref}
-                className="inline-flex items-center gap-2 border-b border-[var(--line-strong)] pb-1 text-[0.875rem] font-medium transition-colors duration-300 hover:border-[var(--red)] hover:text-[var(--red-on-light)]"
-              >
-                {T.quote}
-                <span aria-hidden="true">→</span>
-                <span className="sr-only">{T.forPackage} {p.name}</span>
-              </Link>
-            </td>
-          ))}
-        </tr>
       </tbody>
     </table>
   );
@@ -231,7 +244,7 @@ function Kartica({
           dark ? "bg-[var(--ink)] text-white" : "bg-[var(--paper)]"
         }`}
       >
-        <div className="flex min-h-7 items-start">
+        <div className="flex items-start sm:min-h-7">
           {p.badge && <Badge text={p.badge} />}
         </div>
 
@@ -253,6 +266,9 @@ function Kartica({
             </span>
             <span className="tabular-nums font-medium">{p.cijenaA1}</span>
           </p>
+          <div className="mt-5">
+            <Ponuda p={p} ctaHref={ctaHref} lang={lang} dark={dark} />
+          </div>
         </div>
 
         <dl
@@ -277,16 +293,6 @@ function Kartica({
           ))}
         </dl>
 
-        <Link
-          href={ctaHref}
-          className={`mt-7 inline-flex items-center justify-between gap-3 text-[0.9375rem] font-medium transition-colors duration-300 ${
-            dark ? "text-white hover:text-[var(--red-on-dark)]" : "hover:text-[var(--red-on-light)]"
-          }`}
-        >
-          {T.quote}
-          <span aria-hidden="true">→</span>
-          <span className="sr-only">{T.forPackage} {p.name}</span>
-        </Link>
       </article>
     </Reveal>
   );
@@ -356,12 +362,12 @@ export default function Paketi({
   return (
     <div>
       <Reveal>
-        <div className="flex flex-col gap-6 border-t border-[var(--line-strong)] pt-10 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <SectionLabel>{T.label}</SectionLabel>
-            <Naslov className="t-h2 mt-6 max-w-[18ch]">{T.title}</Naslov>
+            <Naslov className="t-h2 mt-6 max-w-[18ch] text-balance">{T.title(paketi[0].cijena)}</Naslov>
           </div>
-          <p className="max-w-[38ch] text-[0.9375rem] text-[var(--muted)]">{paketiUvod}</p>
+          <p className="max-w-[42ch] text-[0.9375rem] text-[var(--muted)]">{paketiUvod}</p>
         </div>
       </Reveal>
 

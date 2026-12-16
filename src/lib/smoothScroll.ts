@@ -40,7 +40,9 @@ export function scrollToTarget(hash: string) {
   const offset = hash === "#top" ? 0 : -72;
 
   if (instance) {
-    instance.scrollTo(target as HTMLElement, { offset, duration: 1.1 });
+    // Lenis već oduzima `scroll-padding-top` s <html> (visina zaglavlja);
+    // dodatni pomak bi ga oduzeo dvaput.
+    instance.scrollTo(target as HTMLElement, { duration: 1.1 });
     return;
   }
 

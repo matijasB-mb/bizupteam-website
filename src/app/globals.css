@@ -90,9 +90,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   /* Lenis owns anchor scrolling; native smooth would fight it frame for frame.
-     scroll-padding still covers the fixed header for keyboard focus jumps. */
+     scroll-padding still covers the fixed header for keyboard focus jumps.
+     Lenis subtracts it too, so it is the one place that offset is set. */
   scroll-behavior: auto;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {

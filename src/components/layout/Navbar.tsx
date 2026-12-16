@@ -20,7 +20,7 @@ const copy = {
     solutions: "Naša rješenja",
     solutionsLead: "Odaberite rješenje koje odgovara potrebama vašeg poslovanja.",
     allServices: "Sve usluge",
-    cta: "Kontaktirajte nas",
+    cta: "Zatražite ponudu",
     openMenu: "Otvori izbornik",
     closeMenu: "Zatvori izbornik",
   },
@@ -31,7 +31,7 @@ const copy = {
     solutions: "Our solutions",
     solutionsLead: "Choose the solution that fits the needs of your business.",
     allServices: "All services",
-    cta: "Contact us",
+    cta: "Request a quote",
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
@@ -100,9 +100,15 @@ export default function Navbar({ lang }: { lang: Lang }) {
   const [mobileServices, setMobileServices] = useState(false); // mobile accordion
   const closeTimer = useRef<number | null>(null);
 
+  /* „Cjenik" vodi na stranicu najma, pa na njoj svijetli on, a ne „Usluge". */
+  const pricingPage = path("najam-printera", lang);
   const isActive = useCallback(
-    (href: string) => (href === homeHref ? here === href : here.startsWith(href)),
-    [here, homeHref],
+    (href: string) => {
+      if (href === homeHref) return here === href;
+      if (href === servicesHref && here === pricingPage) return false;
+      return here.startsWith(href);
+    },
+    [here, homeHref, servicesHref, pricingPage],
   );
 
   /* Bar treatment is written straight onto the DOM: it changes on every scroll
@@ -197,15 +203,19 @@ export default function Navbar({ lang }: { lang: Lang }) {
             <Wordmark />
           </Link>
 
-          <nav aria-label={T.main} className="hidden items-center gap-9 lg:flex">
+          <nav aria-label={T.main} className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-9">
             {nav.map((item) => {
               const itemHref = path(item.key, lang);
               if (item.key !== "services") {
                 const active = isActive(itemHref);
+                /* Naslovnica i stranica najma cjenik imaju na sebi: tamo je
+                   to običan skok niz stranicu, bez nove navigacije. */
+                const onPage = item.hash && (here === homeHref || here === itemHref);
+                const Tag = onPage ? "a" : Link;
                 return (
-                  <Link
+                  <Tag
                     key={item.key}
-                    href={itemHref}
+                    href={item.hash ? `${onPage ? "" : itemHref}#${item.hash}` : itemHref}
                     aria-current={active ? "page" : undefined}
                     className={`${linkBase} ${active ? linkActive : ""}`}
                   >
@@ -216,7 +226,7 @@ export default function Navbar({ lang }: { lang: Lang }) {
                         active ? "scale-x-100" : "scale-x-0"
                       }`}
                     />
-                  </Link>
+                  </Tag>
                 );
               }
 
@@ -337,10 +347,10 @@ export default function Navbar({ lang }: { lang: Lang }) {
             })}
           </nav>
 
-          <div className="hidden items-center gap-6 lg:flex">
+          <div className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-6">
             <a
               href={contact.phoneHref}
-              className="text-[0.9375rem] font-medium tabular-nums text-[var(--text-2)] transition-colors duration-300 hover:text-[var(--ink)] group-data-[theme=dark]/nav:text-white/70 group-data-[theme=dark]/nav:hover:text-white"
+              className="hidden xl:inline text-[0.9375rem] font-medium tabular-nums text-[var(--text-2)] transition-colors duration-300 hover:text-[var(--ink)] group-data-[theme=dark]/nav:text-white/70 group-data-[theme=dark]/nav:hover:text-white"
             >
               {contact.phone}
             </a>
@@ -383,10 +393,12 @@ export default function Navbar({ lang }: { lang: Lang }) {
               const itemHref = path(item.key, lang);
 
               if (item.key !== "services") {
+                const onPage = item.hash && (here === homeHref || here === itemHref);
+                const Tag = onPage ? "a" : Link;
                 return (
-                  <Link
+                  <Tag
                     key={item.key}
-                    href={itemHref}
+                    href={item.hash ? `${onPage ? "" : itemHref}#${item.hash}` : itemHref}
                     onClick={closeAll}
                     className="group flex items-baseline gap-4 border-b border-white/10 py-5 text-white"
                   >
@@ -394,7 +406,7 @@ export default function Navbar({ lang }: { lang: Lang }) {
                     <span className={`t-h3 transition-colors duration-300 group-hover:text-[var(--red-on-dark)] ${isActive(itemHref) ? "text-[var(--red-on-dark)]" : ""}`}>
                       {item.label}
                     </span>
-                  </Link>
+                  </Tag>
                 );
               }
 

@@ -6,6 +6,8 @@
  * Anything still unconfirmed is marked with a TODO and kept out of the UI.
  */
 
+import type { RouteKey } from "./i18n";
+
 export const site = {
   name: "Biz Up Team",
   legalName: "Biz Up Team d.o.o.",
@@ -78,13 +80,14 @@ export const contact = {
 /* Navigacija: ključevi stranica, ne adrese. Adresa ovisi o jeziku i dolazi iz
    lib/i18n.ts, pa se stavka ne može razići između hrvatske i engleske inačice.
    Naslovnica ima vlastita sidra za svoje CTA-ove; ona nisu ciljevi navigacije. */
-export const nav = [
+export const nav: readonly { label: string; key: RouteKey; hash?: string }[] = [
   { label: "O nama", key: "about" },
   { label: "Usluge", key: "services" },
+  { label: "Cjenik", key: "najam-printera", hash: "cjenik" },
   { label: "Zašto Biz Up", key: "why" },
   { label: "Tim", key: "team" },
   { label: "Kontakt", key: "contact" },
-] as const;
+];
 
 /* ── Usluga 01 — A1 ────────────────────────────────────────────────────
    Framing matters here. The client was explicit: "ne nudimo usluge od A1".
@@ -199,7 +202,7 @@ export const paketiPdv = "Sve cijene su bez PDV-a.";
 export const iznos = (cijena: string) => parseInt(cijena.replace(/\D/g, ""), 10);
 
 export const paketiUvod =
-  "Primjer unaprijed definiranih paketa za uredski ispis. Uključene količine odnose se na jedan mjesec.";
+  "Primjeri unaprijed definiranih paketa za crno-bijeli A4 ispis, s količinama po mjesecu. Cijene su bez PDV-a uz ugovor od 24 mjeseca, a za kolor i A3 slažemo ponudu po mjeri.";
 
 export const paketi: readonly Paket[] = [
   {

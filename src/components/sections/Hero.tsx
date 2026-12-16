@@ -1,5 +1,6 @@
 import SectionLabel from "@/components/ui/SectionLabel";
 import { ButtonLink } from "@/components/ui/Button";
+import { getSite } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 
 const copy = {
@@ -7,17 +8,23 @@ const copy = {
     label: "Hrvatska · Poslovna rješenja",
     title: "Jedan partner za sve što vaš ured drži u pogonu.",
     lead: "Telekomunikacijske usluge kao ugovorni partner A1-a i uredska tehnologija kao partner Canona. Iz Osijeka i Zagreba, za tvrtke koje žele manje dobavljača i brže odgovore.",
-    primary: "Kontaktirajte nas",
-    secondary: "Istražite usluge",
+    primary: "Zatražite ponudu",
+    secondary: "Pogledajte cjenik",
+    offer: "Najam crno-bijelog A4 printera",
+    from: (price: string) => `od ${price} mjesečno + PDV`,
+    a1: (price: string) => `za A1 korisnike od ${price}`,
   },
   en: {
     label: "Croatia · Business solutions",
     title: "One partner for everything that keeps your office running.",
     lead: "Telecommunications services as a contract partner of A1 and office technology as a Canon partner. From Osijek and Zagreb, for companies that want fewer suppliers and faster answers.",
-    primary: "Contact us",
-    secondary: "Explore services",
+    primary: "Request a quote",
+    secondary: "See prices",
+    offer: "Black-and-white A4 printer rental",
+    from: (price: string) => `from ${price} a month + VAT`,
+    a1: (price: string) => `from ${price} for A1 customers`,
   },
-} satisfies Record<Lang, Record<string, string>>;
+};
 
 /**
  * Naslovni blok: tamna podloga, crveni odsjaj i tekst.
@@ -27,6 +34,7 @@ const copy = {
  */
 export default function Hero({ lang }: { lang: Lang }) {
   const T = copy[lang];
+  const najjeftiniji = getSite(lang).paketi[0];
 
   return (
     <section
@@ -72,10 +80,20 @@ export default function Hero({ lang }: { lang: Lang }) {
           >
             {T.primary}
           </ButtonLink>
-          <ButtonLink href="#usluge" variant="outline" tone="paper">
+          <ButtonLink href="#cjenik" variant="outline" tone="paper">
             {T.secondary}
           </ButtonLink>
         </div>
+
+        <p
+          className="hero-cue mt-8 max-w-[46ch] text-balance text-[0.9375rem] leading-relaxed text-white/65"
+          style={{ "--i": 4 } as React.CSSProperties}
+        >
+          {T.offer}{" "}
+          <strong className="font-semibold whitespace-nowrap text-white">{T.from(najjeftiniji.cijena)}</strong>
+          {", "}
+          {T.a1(najjeftiniji.cijenaA1)}
+        </p>
       </div>
     </section>
   );

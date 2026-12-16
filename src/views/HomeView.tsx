@@ -1,4 +1,5 @@
 import Hero from "@/components/sections/Hero";
+import Cjenik from "@/components/sections/Cjenik";
 import About from "@/components/sections/About";
 import ServiceA1 from "@/components/sections/ServiceA1";
 import ServiceCanon from "@/components/sections/ServiceCanon";
@@ -11,6 +12,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
   return (
     <>
       <Hero lang={lang} />
+      <Cjenik lang={lang} ctaHref="#kontakt" />
       <About lang={lang} />
       {/* Both services live under one anchor so "Usluge" lands on the pair */}
       <div id="usluge">

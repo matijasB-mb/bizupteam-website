@@ -8,7 +8,7 @@ import CustomSolutions from "@/components/ui/CustomSolutions";
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
 import LdJson from "@/components/ui/LdJson";
-import { getUsluge } from "@/lib/content";
+import { getSite, getUsluge } from "@/lib/content";
 import { path, type Lang, type RouteKey } from "@/lib/i18n";
 import { serviceGraph } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
@@ -25,8 +25,8 @@ const arrow = (
 );
 
 const common = {
-  hr: { services: "Usluge", quote: "Zatražite ponudu", alsoRent: "Dostupno i u najmu", device: "Uređaj" },
-  en: { services: "Services", quote: "Request a quote", alsoRent: "Also available for rental", device: "Device" },
+  hr: { services: "Usluge", quote: "Zatražite ponudu", alsoRent: "Dostupno i u najmu", device: "Uređaj", rentFrom: (p: string) => `Najam od ${p} mjesečno + PDV` },
+  en: { services: "Services", quote: "Request a quote", alsoRent: "Also available for rental", device: "Device", rentFrom: (p: string) => `Rental from ${p} a month + VAT` },
 };
 
 function metaFor(lang: Lang, key: RouteKey) {
@@ -511,7 +511,20 @@ export function A4MonoView({ lang }: { lang: Lang }) {
         eyebrow={`${usluga.format} · ${usluga.boja}`}
         title={usluga.hero}
         lead={usluga.heroLead}
-      />
+      >
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+          <Link href={path("contact", lang)} data-grow="" className={pill}>
+            {C.quote}
+            {arrow}
+          </Link>
+          <Link
+            href={`${path("najam-printera", lang)}#cjenik`}
+            className="text-[0.9375rem] text-white/80 underline underline-offset-4 transition-colors duration-300 hover:text-white"
+          >
+            {C.rentFrom(getSite(lang).paketi[0].cijena)}
+          </Link>
+        </div>
+      </PageHero>
 
       <section className="section bg-[var(--paper)]">
         <div className="shell">

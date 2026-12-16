@@ -10,6 +10,7 @@
  * is the Croatian one, translated.
  */
 
+import type { RouteKey } from "./i18n";
 import type { Paket, ClanTima, Ured } from "./site";
 import { site as siteHr, tim as timHr, uredi as brojUredi } from "./site";
 
@@ -35,13 +36,14 @@ export const uredi: readonly Ured[] = brojUredi.map((u) =>
   u.id === "osijek" ? { ...u, label: "Osijek | headquarters" } : u,
 );
 
-export const nav = [
+export const nav: readonly { label: string; key: RouteKey; hash?: string }[] = [
   { label: "About us", key: "about" },
   { label: "Services", key: "services" },
+  { label: "Pricing", key: "najam-printera", hash: "cjenik" },
   { label: "Why Biz Up", key: "why" },
   { label: "Team", key: "team" },
   { label: "Contact", key: "contact" },
-] as const;
+];
 
 export const a1 = {
   index: "01",
@@ -103,7 +105,7 @@ export const canon = {
 export const paketiPdv = "All prices exclude VAT.";
 
 export const paketiUvod =
-  "Examples of predefined packages for office printing. Included quantities apply to one month.";
+  "Examples of predefined packages for black-and-white A4 printing, with monthly quantities. Prices exclude VAT on a 24-month contract, and for colour and A3 we prepare a tailored quote.";
 
 export const paketi: readonly Paket[] = [
   {

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
+import Cjenik from "@/components/sections/Cjenik";
 import CTABand from "@/components/ui/CTABand";
 import DeviceGallery from "@/components/ui/DeviceGallery";
 import CustomSolutions from "@/components/ui/CustomSolutions";
 import Faq from "@/components/ui/Faq";
-import Paketi from "@/components/ui/Paketi";
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
 import LdJson from "@/components/ui/LdJson";
@@ -23,7 +23,7 @@ const copy = {
     eyebrow: "Usluga najma",
     galleryAlt: "Canon multifunkcijski uređaji dostupni u najmu",
     galleryLabel: "Uređaji u najmu",
-    how: "Kako to izgleda u praksi",
+    prices: "Pogledajte cjenik",
     howLabel: "Kako radi",
     howTitle: "Tri koraka do uređaja u uredu",
     koraci: [
@@ -60,7 +60,7 @@ const copy = {
     eyebrow: "Rental service",
     galleryAlt: "Canon multifunction devices available for rental",
     galleryLabel: "Devices for rental",
-    how: "What it looks like in practice",
+    prices: "See prices",
     howLabel: "How it works",
     howTitle: "Three steps to a device in your office",
     koraci: [
@@ -139,13 +139,15 @@ export default function RentalView({ lang }: { lang: Lang }) {
             <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
           <a
-            href="#kako-radi"
+            href="#cjenik"
             className="text-[0.9375rem] text-white/60 underline-offset-4 transition-colors duration-300 hover:text-white hover:underline"
           >
-            {T.how}
+            {T.prices}
           </a>
         </div>
       </PageHero>
+
+      <Cjenik lang={lang} ctaHref={path("contact", lang)} />
 
       <section id="kako-radi" className="section bg-[var(--paper)]">
         <div className="shell">
@@ -237,13 +239,6 @@ export default function RentalView({ lang }: { lang: Lang }) {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section bg-[var(--paper)]">
-        <div className="shell">
-          <Paketi lang={lang} ctaHref={path("contact", lang)} heading="h2" />
-          <CustomSolutions lang={lang} variant="note" />
         </div>
       </section>
 

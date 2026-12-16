@@ -159,7 +159,7 @@ export const usluge: readonly Usluga[] = [
     title: "Najam printera",
     metaTitle: "Najam printera za tvrtke, Osijek i Zagreb",
     metaDescription:
-      "Najam Canon printera bez velikog početnog ulaganja. Uređaj, servis i potrošni materijal prema dogovoru | Biz Up Team, Osijek.",
+      "Najam Canon A4 printera od 25 € mjesečno + PDV, bez velikog početnog ulaganja. Uređaj, servis i toner | Biz Up Team, Osijek.",
     hero: "Printer bez velikog početnog ulaganja.",
     heroLead:
       "Odaberite uređaj koji odgovara vašem poslovanju, a mi ćemo se pobrinuti za ostatak.",

@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { contactEndpoint } from "@/lib/endpoint";
-import { contact } from "@/lib/site";
+import { contact, paketi } from "@/lib/site";
 import { path, type Lang } from "@/lib/i18n";
 
 type Field = "ime" | "tvrtka" | "email" | "telefon" | "usluga" | "poruka";
@@ -24,6 +24,8 @@ const copy = {
     other: "Ostalo",
     message: "Poruka",
     placeholder: "Čime se bavite i što tražite?",
+    rental: "Najam printera",
+    packageMessage: (name: string) => `Zanima me paket najma ${name}.`,
     submit: "Pošaljite upit",
     sending: "Šaljem…",
     note: "Podatke koristimo isključivo za odgovor na vaš upit.",
@@ -52,6 +54,8 @@ const copy = {
     other: "Other",
     message: "Message",
     placeholder: "What does your company do and what are you looking for?",
+    rental: "Printer rental",
+    packageMessage: (name: string) => `I am interested in the ${name} rental package.`,
     submit: "Send enquiry",
     sending: "Sending…",
     note: "We use your details only to reply to your enquiry.",
@@ -112,6 +116,35 @@ export default function ContactForm({
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [notice, setNotice] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+  const prefill = useRef("");
+
+  /* Paket odabran u cjeniku: s iste stranice stiže klikom (`data-paket`), s
+     druge u adresi (`?paket=mid`). Ono što je posjetitelj sam napisao nikad se
+     ne prepisuje. */
+  useEffect(() => {
+    const apply = (id: string | null | undefined) => {
+      const paket = paketi.find((p) => p.id === id);
+      const form = formRef.current;
+      if (!paket || !form) return;
+
+      const message = form.elements.namedItem("poruka") as HTMLTextAreaElement;
+      if (!message.value.trim() || message.value === prefill.current) {
+        prefill.current = T.packageMessage(paket.name);
+        message.value = prefill.current;
+      }
+      const service = form.elements.namedItem("usluga");
+      if (service instanceof HTMLSelectElement && !service.value) service.value = T.rental;
+    };
+
+    apply(new URLSearchParams(window.location.search).get("paket"));
+
+    const onClick = (event: MouseEvent) => {
+      apply((event.target as Element | null)?.closest?.("[data-paket]")?.getAttribute("data-paket"));
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [T]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -206,7 +239,7 @@ export default function ContactForm({
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
       {/* Honeypot — off-screen, never announced, never tabbable */}
       <div aria-hidden="true" className="absolute left-[-9999px] top-0 h-0 w-0 overflow-hidden">
         <label htmlFor={`${uid}-website`}>{T.honeypot}</label>

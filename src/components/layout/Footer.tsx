@@ -61,7 +61,7 @@ export default function Footer({ lang }: { lang: Lang }) {
             <ul className="mt-4 flex flex-col gap-1">
               {nav.map((item) => (
                 <li key={item.key}>
-                  <Link href={path(item.key, lang)} className={linkClass}>
+                  <Link href={path(item.key, lang) + (item.hash ? `#${item.hash}` : "")} className={linkClass}>
                     {item.label}
                   </Link>
                 </li>

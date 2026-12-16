@@ -51,7 +51,9 @@ export default function SmoothScroll() {
       if (!document.querySelector(hash)) return;
 
       event.preventDefault();
-      scrollToTarget(hash);
+      /* Tek u sljedećem kadru: klik iz mobilnog izbornika ga najprije zatvara,
+         a dok je otvoren, skrol je zaustavljen i pomak bi se izgubio. */
+      requestAnimationFrame(() => scrollToTarget(hash));
       // Keep the URL and the back button honest.
       history.pushState(null, "", hash);
     };

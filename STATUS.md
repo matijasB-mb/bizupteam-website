@@ -203,3 +203,14 @@ Cijela stranica postoji i na engleskom, pod `/en/`. Hrvatski URL-ovi se nisu pro
 Provjere: SEO audit 0 problema, i18n audit (lang, hreflang uzajamnost, curenje jezika, interne poveznice) 0 problema, 14 engleskih stranica na 360 px bez preljeva, 14/14 testova engleske e-mail potvrde i 24/24 starih testova.
 
 Otvoreno: tvrdnja "najam bez dugoročne obveze" na stranici najma proturječi ugovoru od 24 mjeseca (isto na oba jezika).
+
+## Cjenik bliže posjetitelju (16.12.2026.)
+
+Klijent: sve je dobro, ali do cijena se predugo dolazi. Objavljeno na Vercel; na bizupteam.hr čeka upload ZIP-a:
+
+- Paketi su prva sekcija ispod hero bloka na naslovnici i na stranici najma (`sections/Cjenik.tsx`, `id="cjenik"`); iz Canon sekcije ostala je samo poveznica.
+- U tablici i karticama cijena, A1 cijena i gumb stoje iznad specifikacija.
+- Navigacija i podnožje: „Cjenik". Hero: „od 25 € mjesečno + PDV" i gumb za cjenik. Glavni gumbi: „Zatražite ponudu".
+- Gumb paketa upisuje paket u poruku obrasca (`data-paket` / `?paket=`); `upiti.php` se nije mijenjao.
+- Ispravljen dvostruki pomak kod skoka na sidra (Lenis već oduzima `scroll-padding-top`).
+- Novi tekst za klijenta na potvrdu: paketi su za crno-bijeli A4, a kolor i A3 idu ponudom po mjeri.
