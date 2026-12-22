@@ -109,9 +109,9 @@ export const paketiUvod =
 
 export const paketi: readonly Paket[] = [
   {
-    id: "low",
-    name: "Low",
-    blurb: "For offices with occasional printing.",
+    id: "studio",
+    name: "Studio",
+    blurb: "For smaller offices and occasional printing.",
     cijena: "€25",
     cijenaA1: "€19",
     uredaj: "Canon i-SENSYS X 1440i",
@@ -123,8 +123,8 @@ export const paketi: readonly Paket[] = [
     dodatnoSkeniranje: "€0.001",
   },
   {
-    id: "basic",
-    name: "Basic",
+    id: "office",
+    name: "Office",
     blurb: "For offices where printing happens every day.",
     cijena: "€35",
     cijenaA1: "€29",
@@ -137,10 +137,10 @@ export const paketi: readonly Paket[] = [
     dodatnoSkeniranje: "€0.001",
   },
   {
-    id: "mid",
-    name: "Mid",
+    id: "business",
+    name: "Business",
     badge: "Recommended choice",
-    blurb: "Higher volume, more scanning and faster service support.",
+    blurb: "Higher volume, more scanning.",
     cijena: "€55",
     cijenaA1: "€45",
     uredaj: "Canon imageRUNNER 1643i II",
@@ -153,8 +153,8 @@ export const paketi: readonly Paket[] = [
     featured: true,
   },
   {
-    id: "large",
-    name: "Large",
+    id: "enterprise",
+    name: "Enterprise",
     blurb: "For businesses where printing cannot stop.",
     cijena: "€75",
     cijenaA1: "€65",
@@ -202,6 +202,5 @@ export const prednosti = [
 ];
 
 /* Imena, brojevi i fotografije su isti; prevodi se samo funkcija. */
-export const tim: readonly ClanTima[] = timHr.map((c) =>
-  c.role === "Voditelj prodaje" ? { ...c, role: "Head of Sales" } : c,
-);
+const uloge: Record<string, string> = { "Menadžer": "Manager", "Voditelj prodaje": "Head of Sales" };
+export const tim: readonly ClanTima[] = timHr.map((c) => ({ ...c, role: uloge[c.role] ?? c.role }));

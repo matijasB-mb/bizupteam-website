@@ -71,8 +71,10 @@ export const contact = {
   street: "ul. Ljudevita Posavskog 7",
   postal: "31000",
   cityLine: "31000 Osijek",
-  phone: "091 636 7770",
-  phoneHref: "tel:+385916367770",
+  /* Glavni kontakt je menadžer osobno (Mario, 17.12.2026.). */
+  person: "Mario Mlinarić",
+  phone: "098 950 9187",
+  phoneHref: "tel:+385989509187",
   email: "info@bizupteam.hr",
   emailHref: "mailto:info@bizupteam.hr",
 } as const;
@@ -159,10 +161,10 @@ export const canon = {
    Cijene, količine i uređaji preuzeti su doslovno iz klijentove tablice
    (Mario, 21.10.2026.). Ništa nije preračunato ni zaokruženo.
 
-   Redoslijed stupaca je klijentov: LOW → BASIC → MID → LARGE, dakle po
+   Redoslijed stupaca je klijentov: STUDIO → OFFICE → BUSINESS → ENTERPRISE, dakle po
    rastućem opsegu, ne abecedno.
 
-   Oznaka na MID paketu glasi „Preporučeni izbor", kako je u tablici.
+   Oznaka na BUSINESS paketu glasi „Preporučeni izbor", kako je u tablici.
    Klijent je u napomeni ostavio otvorenim da je kasnije zamijeni s
    „Najtraženiji paket" — tada se mijenja samo `badge` ispod.
 
@@ -206,9 +208,9 @@ export const paketiUvod =
 
 export const paketi: readonly Paket[] = [
   {
-    id: "low",
-    name: "Low",
-    blurb: "Za urede s povremenim ispisom.",
+    id: "studio",
+    name: "Studio",
+    blurb: "Za manje urede i povremeni ispis.",
     cijena: "25 €",
     cijenaA1: "19 €",
     uredaj: "Canon i-SENSYS X 1440i",
@@ -220,8 +222,8 @@ export const paketi: readonly Paket[] = [
     dodatnoSkeniranje: "0,001 €",
   },
   {
-    id: "basic",
-    name: "Basic",
+    id: "office",
+    name: "Office",
     blurb: "Za urede u kojima ispis ide svaki dan.",
     cijena: "35 €",
     cijenaA1: "29 €",
@@ -234,10 +236,10 @@ export const paketi: readonly Paket[] = [
     dodatnoSkeniranje: "0,001 €",
   },
   {
-    id: "mid",
-    name: "Mid",
+    id: "business",
+    name: "Business",
     badge: "Preporučeni izbor",
-    blurb: "Veći volumen, više skeniranja i brža servisna podrška.",
+    blurb: "Veći volumen, više skeniranja.",
     cijena: "55 €",
     cijenaA1: "45 €",
     uredaj: "Canon imageRUNNER 1643i II",
@@ -250,8 +252,8 @@ export const paketi: readonly Paket[] = [
     featured: true,
   },
   {
-    id: "large",
-    name: "Large",
+    id: "enterprise",
+    name: "Enterprise",
     blurb: "Za poslovanja u kojima ispis ne smije stati.",
     cijena: "75 €",
     cijenaA1: "65 €",
@@ -328,10 +330,21 @@ export type ClanTima = {
   email?: string;
   linkedin?: string;
   location?: string;
+  /** Glavni kontakt: istaknut je iznad mreže ostalih članova tima. */
+  lead?: boolean;
   image: string;
 };
 
 export const tim: readonly ClanTima[] = [
+  {
+    id: "mario-mlinaric",
+    name: "Mario Mlinarić",
+    role: "Menadžer",
+    phone: "098 950 9187",
+    phoneHref: "tel:+385989509187",
+    lead: true,
+    image: "", // stavi na /images/team/mario-mlinaric.jpg
+  },
   {
     id: "marko-horvat",
     name: "Marko Horvat",
@@ -368,12 +381,16 @@ export const tim: readonly ClanTima[] = [
     id: "tamara-preka",
     name: "Tamara Preka",
     role: "Business Consultant",
+    phone: "091 623 1117",
+    phoneHref: "tel:+385916231117",
     image: "", // stavi na /images/team/tamara-preka.jpg
   },
   {
     id: "barbara-pavlovic",
     name: "Barbara Pavlović",
     role: "Business Consultant",
+    phone: "091 638 8673",
+    phoneHref: "tel:+385916388673",
     image: "", // stavi na /images/team/barbara-pavlovic.jpg
   },
 ] as const;

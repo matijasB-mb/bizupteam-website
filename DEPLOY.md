@@ -98,3 +98,14 @@ Obrazac tada traži `RESEND_API_KEY` i verificiranu domenu (vidi README).
 ## Engleska inačica
 
 `bizupteam-hosting.zip` već sadrži `/en/`. Nema dodatnih koraka: kosa crta na kraju adresa (`/en/about-us/`) radi bez rewrite pravila, kao i hrvatske stranice. Nakon objave provjeri `https://bizupteam.hr/en/`, `https://bizupteam.hr/en/contact/` i da prekidač EN | HR vodi na istu stranicu na drugom jeziku. Testni upit s engleske stranice treba stići označen `[EN]`, a pošiljatelj dobiti potvrdu na engleskom.
+
+## Slanje preko Resenda
+
+Microsoft 365 odgađa poštu s IP-a hostinga, pa `upiti.php` šalje preko Resenda.
+
+1. Resend > Domains: `bizupteam.hr`, regija eu-west-1, **Receiving isključen**.
+2. DNS zapise koje Resend ispiše unijeti u cPanel Zone Editor. Postojeći MX i SPF na korijenu domene ne dirati.
+3. Resend > API keys: dozvola **Sending access**, samo za `bizupteam.hr`.
+4. cPanel File Manager: u `/home/bizupteam` (**iznad** `public_html`) napraviti `resend-kljuc.txt` i u njega zalijepiti samo ključ. Ključ ne ide u Git, ZIP ni poruke.
+
+Bez te datoteke obrazac šalje preko `mail()`. Ako Resend odbije poruku, razlog piše u PHP error logu (`[upiti] Resend ...`).

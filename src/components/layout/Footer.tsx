@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Wordmark from "@/components/ui/Wordmark";
+import { CookieSettingsButton } from "@/components/ui/CookieConsent";
 import { getSite, getUsluge } from "@/lib/content";
 import { path, type Lang } from "@/lib/i18n";
 import { contact } from "@/lib/site";
@@ -21,6 +22,7 @@ const copy = {
     rights: "Sva prava pridržana.",
     privacy: "Izjava o privatnosti",
     terms: "Uvjeti korištenja",
+    cookies: "Postavke kolačića",
     marks: "A1 i Canon su zaštitni znakovi svojih vlasnika. Biz Up Team je njihov partner.",
   },
   en: {
@@ -33,6 +35,7 @@ const copy = {
     rights: "All rights reserved.",
     privacy: "Privacy policy",
     terms: "Terms of use",
+    cookies: "Cookie settings",
     marks: "A1 and Canon are trademarks of their owners. Biz Up Team is their partner.",
   },
 } satisfies Record<Lang, Record<string, string>>;
@@ -124,7 +127,9 @@ export default function Footer({ lang }: { lang: Lang }) {
             |{" "}
             <Link href={path("terms", lang)} className={legalLink}>
               {T.terms}
-            </Link>
+            </Link>{" "}
+            |{" "}
+            <CookieSettingsButton label={T.cookies} className={legalLink} />
           </p>
           <p>{T.marks}</p>
         </div>

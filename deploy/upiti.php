@@ -11,7 +11,7 @@
  * — i ne mora znati — gdje je stranica hostana.
  *
  * ─────────────────────────────────────────────────────────────────────────
- *  PODESITI PRIJE OBJAVE — samo ova četiri retka ispod.
+ *  PODESITI PRIJE OBJAVE — retke ispod.
  * ─────────────────────────────────────────────────────────────────────────
  */
 
@@ -31,11 +31,20 @@ const POSILJATELJ_IME = 'Biz Up Team | web obrazac';
 /** Automatska potvrda pošiljatelju upita. Postaviti na false za isključivanje. */
 const AUTOODGOVOR = true;
 
+/**
+ * Slanje preko Resenda (resend.com). API ključ stoji sam u tekstualnoj datoteci
+ * IZNAD public_html: web ga ne može dohvatiti i raspakiravanje paketa ga ne
+ * prebriše. Bez te datoteke, ili ako Resend odbije poruku, šalje se preko
+ * PHP-ove mail() funkcije, pa se upit ne gubi.
+ */
+const RESEND_KLJUC = __DIR__ . '/../resend-kljuc.txt';
+const RESEND_URL = 'https://api.resend.com/emails';
+
 /* ───────────────────────────────────────────────────────────────────────── */
 
 const MARKA       = 'Biz Up Team';
 const WEB         = 'https://bizupteam.hr';
-const TELEFON     = '091 636 7770';
+const TELEFON     = '098 950 9187';
 const OIB         = '68154006666';
 const CRVENA      = '#E31E24';
 const TINTA       = '#0B0B0C';
@@ -349,8 +358,65 @@ $tekst = implode("\n", [
 
 /* ── Slanje ───────────────────────────────────────────────────────────── */
 
-/** Multipart/alternative: čitači koji ne prikazuju HTML dobiju uredan tekst. */
 function posalji($za, $naslov, $tekst, $html, $odgovorNa = '')
+{
+    return preko_resenda($za, $naslov, $tekst, $html, $odgovorNa)
+        || preko_maila($za, $naslov, $tekst, $html, $odgovorNa);
+}
+
+/** Vraća true samo ako je Resend poruku preuzeo. */
+function preko_resenda($za, $naslov, $tekst, $html, $odgovorNa)
+{
+    $kljuc = is_readable(RESEND_KLJUC) ? trim((string) file_get_contents(RESEND_KLJUC)) : '';
+    if ($kljuc === '') {
+        return false;
+    }
+    if (!function_exists('curl_init')) {
+        error_log('[upiti] Resend: na poslužitelju nema cURL-a');
+        return false;
+    }
+
+    $poruka = [
+        'from'    => POSILJATELJ_IME . ' <' . POSILJATELJ . '>',
+        // Samo PRIMATELJ smije biti popis; adresa posjetitelja je uvijek jedna.
+        'to'      => $za === PRIMATELJ ? array_map('trim', explode(',', $za)) : [$za],
+        'subject' => $naslov,
+        'text'    => $tekst,
+        'html'    => $html,
+    ];
+    if ($odgovorNa !== '') {
+        $poruka['reply_to'] = zaglavlje_sigurno($odgovorNa);
+    }
+
+    $zahtjev = curl_init(RESEND_URL);
+    curl_setopt_array($zahtjev, [
+        CURLOPT_POST           => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 4,
+        CURLOPT_TIMEOUT        => 8,
+        CURLOPT_HTTPHEADER     => [
+            'Authorization: Bearer ' . $kljuc,
+            'Content-Type: application/json',
+        ],
+        CURLOPT_POSTFIELDS     => json_encode($poruka, JSON_UNESCAPED_UNICODE),
+    ]);
+
+    $odg = curl_exec($zahtjev);
+    $status = (int) curl_getinfo($zahtjev, CURLINFO_HTTP_CODE);
+
+    if ($status >= 200 && $status < 300) {
+        return true;
+    }
+
+    // Ključ se nikad ne zapisuje u log, samo ono što je Resend odgovorio.
+    error_log('[upiti] Resend nije preuzeo poruku: ' . $status . ' '
+        . ($odg === false ? curl_error($zahtjev) : substr((string) $odg, 0, 300)));
+
+    return false;
+}
+
+/** Multipart/alternative: čitači koji ne prikazuju HTML dobiju uredan tekst. */
+function preko_maila($za, $naslov, $tekst, $html, $odgovorNa = '')
 {
     $granica = '=_bizup_' . bin2hex(random_bytes(12));
 
@@ -416,7 +482,7 @@ if (AUTOODGOVOR) {
     </td></tr>
     <tr><td style="padding:36px 32px 8px;">
       <div style="font:600 24px/1.3 Arial,Helvetica,sans-serif;color:{$tinta};">Thank you for your enquiry.</div>
-      <div style="font:400 16px/1.65 Arial,Helvetica,sans-serif;color:#3A3A3F;margin-top:16px;">Dear {$naslovIme},<br><br>we have received your enquiry and will get back to you as soon as possible. If it is urgent, call us on <a href="tel:+385916367770" style="color:{$tinta};">{$telefon}</a>.</div>
+      <div style="font:400 16px/1.65 Arial,Helvetica,sans-serif;color:#3A3A3F;margin-top:16px;">Dear {$naslovIme},<br><br>we have received your enquiry and will get back to you as soon as possible. If it is urgent, call us on <a href="tel:+385989509187" style="color:{$tinta};">{$telefon}</a>.</div>
     </td></tr>
     <tr><td style="padding:24px 32px 0;">
       <div style="font:500 11px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#6B6B70;">Your message</div>
@@ -468,7 +534,7 @@ HTML;
     </td></tr>
     <tr><td style="padding:36px 32px 8px;">
       <div style="font:600 24px/1.3 Arial,Helvetica,sans-serif;color:{$tinta};">Hvala na upitu.</div>
-      <div style="font:400 16px/1.65 Arial,Helvetica,sans-serif;color:#3A3A3F;margin-top:16px;">Poštovani/a {$naslovIme},<br><br>zaprimili smo vaš upit i javljamo vam se u najkraćem mogućem roku. Ako je stvar hitna, nazovite nas na <a href="tel:+385916367770" style="color:{$tinta};">{$telefon}</a>.</div>
+      <div style="font:400 16px/1.65 Arial,Helvetica,sans-serif;color:#3A3A3F;margin-top:16px;">Poštovani/a {$naslovIme},<br><br>zaprimili smo vaš upit i javljamo vam se u najkraćem mogućem roku. Ako je stvar hitna, nazovite nas na <a href="tel:+385989509187" style="color:{$tinta};">{$telefon}</a>.</div>
     </td></tr>
     <tr><td style="padding:24px 32px 0;">
       <div style="font:500 11px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#6B6B70;">Vaša poruka</div>

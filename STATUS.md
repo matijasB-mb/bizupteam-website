@@ -29,7 +29,7 @@ Objava na MyDataKnox: vidi **DEPLOY.md** (`npm run build:static` → `bizupteam-
 - Zagreb: poštanski broj 10000. Cijene paketa su **bez PDV-a**, ugovorno razdoblje
   24 mjeseca, svaki paket ima standardnu cijenu i cijenu za A1 korisnike (ušteda
   se računa iz njih).
-- Preostalo za klijenta: potvrditi glavni telefon 091 636 7770, naziv "1643i II"
+- Preostalo za klijenta: glavni telefon je od 17.12. 098 950 9187 (Mario Mlinarić), potvrditi naziv "1643i II"
   (klijent piše "1643 II"), A1 odobrenje teksta o A1 cijenama, pravni pregled
   privatnosti i uvjeta, Google Search Console + Business Profile nakon lansiranja.
 
@@ -214,3 +214,5 @@ Klijent: sve je dobro, ali do cijena se predugo dolazi. Objavljeno na Vercel; na
 - Gumb paketa upisuje paket u poruku obrasca (`data-paket` / `?paket=`); `upiti.php` se nije mijenjao.
 - Ispravljen dvostruki pomak kod skoka na sidra (Lenis već oduzima `scroll-padding-top`).
 - Novi tekst za klijenta na potvrdu: paketi su za crno-bijeli A4, a kolor i A3 idu ponudom po mjeri.
+
+- 22.12.2026.: dodan Google Analytics 4 (G-K1HBHXS1Q4) uz pristanak (`ui/CookieConsent.tsx`), CSP u `next.config.ts` i `deploy/.htaccess`, izjava o privatnosti i uvjeti ažurirani. Klijent u Analyticsu treba postaviti čuvanje podataka na 14 mjeseci.

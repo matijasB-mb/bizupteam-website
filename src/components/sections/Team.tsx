@@ -14,10 +14,12 @@ const copy = {
     lead: "Tehnologija je važna. Ljudi koji stoje iza nje još su važniji, kod nas znate koga zovete i tko vam odgovara.",
     members: "Članovi tima",
     figAlt: "Tim za zajedničkim stolom radi na prijenosnim računalima",
-    noIdea: "Ne znate koga zvati? Nazovite centralu na",
+    noIdea: "Ne znate koga zvati? Nazovite glavni kontakt na",
     orWrite: "ili pišite na",
     redirect: "preusmjerimo vas osobi koja vam može odgovoriti.",
     linkedin: "LinkedIn profil",
+    main: "Glavni kontakt",
+    call: "Nazovite",
     teaserLead: "Kod nas znate koga zovete i tko vam odgovara.",
     meet: "Upoznajte tim",
   },
@@ -27,10 +29,12 @@ const copy = {
     lead: "Technology matters. The people behind it matter even more: with us you know who you are calling and who is answering.",
     members: "Team members",
     figAlt: "A team working on laptops around a shared table",
-    noIdea: "Not sure who to call? Phone our main line on",
+    noIdea: "Not sure who to call? Phone our main contact on",
     orWrite: "or write to",
     redirect: "we will put you through to the person who can help.",
     linkedin: "LinkedIn profile",
+    main: "Main contact",
+    call: "Call",
     teaserLead: "With us you know who you are calling and who is answering.",
     meet: "Meet the team",
   },
@@ -66,7 +70,7 @@ function Portrait({ member }: { member: ClanTima }) {
 function Card({ member, index, lang }: { member: ClanTima; index: number; lang: Lang }) {
   return (
     <Reveal delay={index * 90} className="h-full">
-      <article className="group flex h-full flex-col border-t border-[var(--line-strong)] pt-6">
+      <article className="group flex h-full flex-col border-t border-[var(--line-strong)] pt-6 text-center">
         <Portrait member={member} />
 
         <h3 className={`t-h3 ${member.image ? "mt-6" : ""}`}>{member.name}</h3>
@@ -76,7 +80,7 @@ function Card({ member, index, lang }: { member: ClanTima; index: number; lang: 
             gets no empty row and no dash — the central number below the grid
             covers them, and a placeholder would only look like a defect. */}
         {(member.phone || member.email) && (
-          <div className="mt-5 flex flex-col gap-2 border-t border-[var(--line)] pt-5 text-[0.9375rem]">
+          <div className="mt-5 flex flex-col items-center gap-2 border-t border-[var(--line)] pt-5 text-[0.9375rem]">
             {member.phone && (
               <a
                 href={member.phoneHref}
@@ -121,6 +125,44 @@ function Card({ member, index, lang }: { member: ClanTima; index: number; lang: 
   );
 }
 
+/** The main contact gets a full-width row of their own, above the others. */
+function LeadCard({ member, lang }: { member: ClanTima; lang: Lang }) {
+  const T = copy[lang];
+
+  return (
+    <Reveal>
+      <article className="flex flex-col items-center gap-7 rounded-2xl bg-[var(--ink)] p-8 text-center text-white sm:p-12">
+        <div>
+          <p className="t-label text-[var(--red-on-dark)]">{T.main}</p>
+          <div className="mt-4 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+            <h3 className="t-h3 text-white">{member.name}</h3>
+            <span aria-hidden="true" className="text-[1.0625rem] text-white/35">|</span>
+            <p className="text-[1.0625rem] text-white/65">{member.role}</p>
+          </div>
+        </div>
+
+        {member.phone && (
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+            <a
+              href={member.phoneHref}
+              className="t-h3 whitespace-nowrap tabular-nums text-white transition-colors duration-300 hover:text-[var(--red-on-dark)]"
+            >
+              {member.phone}
+            </a>
+            <a
+              href={member.phoneHref}
+              data-grow=""
+              className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 font-medium leading-none text-[var(--ink)] transition-colors duration-300 hover:bg-[var(--red)] hover:text-white"
+            >
+              {T.call}
+            </a>
+          </div>
+        )}
+      </article>
+    </Reveal>
+  );
+}
+
 /**
  * The people section, set on the third neutral so it breaks the light/dark
  * alternation the rest of the page runs on without adding a third dark block
@@ -131,6 +173,8 @@ function Card({ member, index, lang }: { member: ClanTima; index: number; lang: 
 export default function Team({ lang, showIntro = true }: { lang: Lang; showIntro?: boolean }) {
   const T = copy[lang];
   const { tim } = getSite(lang);
+  const lead = tim.find((member) => member.lead);
+  const others = tim.filter((member) => !member.lead);
 
   return (
     <section id="tim" className="section bg-[var(--paper-mute)]">
@@ -160,14 +204,20 @@ export default function Team({ lang, showIntro = true }: { lang: Lang; showIntro
 
         {/* Three across, not four: six people divide evenly into two rows and
             the cards get a wider measure for the longer role titles. */}
-        <div className="mt-20 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {tim.map((member, i) => (
+        {lead && (
+          <div className="mt-16">
+            <LeadCard member={lead} lang={lang} />
+          </div>
+        )}
+
+        <div className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {others.map((member, i) => (
             <Card key={member.id} member={member} index={i} lang={lang} />
           ))}
         </div>
 
         <Reveal>
-          <p className="mt-14 max-w-[52ch] text-[0.9375rem] leading-relaxed text-[var(--muted)]">
+          <p className="mx-auto mt-14 max-w-[52ch] text-center text-[0.9375rem] leading-relaxed text-[var(--muted)]">
             {T.noIdea}{" "}
             <a
               href={contact.phoneHref}

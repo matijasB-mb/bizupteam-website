@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import GrowTransition from "@/components/ui/GrowTransition";
 import LdJson from "@/components/ui/LdJson";
+import CookieConsent from "@/components/ui/CookieConsent";
 import { htmlLang, type Lang } from "@/lib/i18n";
 import { siteGraph } from "@/lib/jsonld";
 import { ui } from "@/lib/text";
@@ -56,6 +57,7 @@ export default function SiteShell({
         <Navbar lang={lang} />
         <main id="sadrzaj">{children}</main>
         <Footer lang={lang} />
+        <CookieConsent lang={lang} />
         <LdJson data={siteGraph(lang)} />
       </body>
     </html>

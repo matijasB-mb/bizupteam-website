@@ -17,11 +17,11 @@ const copy = {
         "Kako Biz Up Team d.o.o. postupa s osobnim podacima poslanima putem ove stranice: što se prikuplja, zašto, koliko se čuva i koja su vaša prava.",
       ogDescription: "Kako postupamo s podacima poslanima putem ove stranice.",
     },
-    updated: "26. listopada 2026.",
+    updated: "22. prosinca 2026.",
     updatedLabel: "Ažurirano",
     crumb: "Izjava o privatnosti",
     title: "Izjava o privatnosti",
-    lead: "Ova stranica prikuplja samo ono što joj pošaljete kroz obrazac. Nema kolačića za praćenje, nema analitike i nema oglasnih mreža.",
+    lead: "Ova stranica prikuplja ono što joj pošaljete kroz obrazac. Mjerenje posjeta Google Analyticsom uključujemo samo ako to dopustite. Nema oglasnih mreža.",
     note: "",
   },
   en: {
@@ -31,11 +31,11 @@ const copy = {
         "How Biz Up Team d.o.o. handles personal data sent through this website: what is collected, why, how long it is kept and what your rights are.",
       ogDescription: "How we handle data sent through this website.",
     },
-    updated: "26 October 2026",
+    updated: "22 December 2026",
     updatedLabel: "Updated",
     crumb: "Privacy policy",
     title: "Privacy policy",
-    lead: "This website collects only what you send it through the form. There are no tracking cookies, no analytics and no advertising networks.",
+    lead: "This website collects what you send it through the form. We turn on visit measurement with Google Analytics only if you allow it. There are no advertising networks.",
     note: "This is a translation of the Croatian original. If the two versions differ, the Croatian version prevails.",
   },
 };
@@ -154,6 +154,11 @@ export default function PrivacyView({ lang }: { lang: Lang }) {
                 zahtjev prije mogućeg sklapanja ugovora. Za bilježenje IP adrese osnova je članak 6. stavak 1. točka
                 (f), naš legitimni interes da obrazac zaštitimo od zlouporabe.
               </p>
+              <p className="t-body mt-4">
+                Mjerenje posjeta (Google Analytics) uključujemo samo uz vaš pristanak, članak 6. stavak 1. točka (a).
+                Služi nam da vidimo koje se stranice čitaju i kako nas posjetitelji pronalaze, kako bismo stranicu
+                poboljšali. Pristanak možete povući u svakom trenutku, vidi točku 06.
+              </p>
             </>
           ),
         },
@@ -167,6 +172,9 @@ export default function PrivacyView({ lang }: { lang: Lang }) {
                 Upite čuvamo <strong>2 godine</strong> od zadnje komunikacije, nakon čega ih brišemo. Ako iz upita
                 nastane poslovni odnos, podaci prelaze u dokumentaciju o toj suradnji i čuvaju se prema rokovima koje
                 propisuju računovodstveni i porezni propisi.
+              </p>
+              <p className="t-body mt-4">
+                Podaci o posjetima u Google Analyticsu čuvaju se najviše 14 mjeseci, a zatim se automatski brišu.
               </p>
               <p className="t-body mt-4">Možete i ranije zatražiti brisanje, vidi točku 07.</p>
             </>
@@ -183,6 +191,19 @@ export default function PrivacyView({ lang }: { lang: Lang }) {
                 našu e-mail adresu i vide je samo zaposlenici Biz Up Teama kojima je upit namijenjen.
               </p>
               <p className="t-body mt-4">
+                Poruke iz obrasca i automatske potvrde šaljemo putem usluge <strong>Resend</strong> (Plus Five Five,
+                Inc., SAD), koja ih obrađuje u naše ime kao izvršitelj obrade. Resend zapise o poslanim porukama,
+                uključujući njihov sadržaj i adrese, pohranjuje u SAD-u, na našem planu do 30 dana. Prijenos se temelji
+                na standardnim ugovornim klauzulama Europske komisije.
+              </p>
+              <p className="t-body mt-4">
+                Ako pristanete na mjerenje posjeta, podatke o posjetu (pregledane stranice, vrstu uređaja i
+                preglednika, okvirnu lokaciju) u naše ime obrađuje <strong>Google Analytics</strong> (Google Ireland
+                Limited) kao izvršitelj obrade. Podaci se mogu prenositi u SAD, gdje Google LLC sudjeluje u Okviru
+                EU-SAD za zaštitu podataka (Data Privacy Framework). Google navodi da Analytics ne bilježi i ne
+                pohranjuje IP adrese posjetitelja.
+              </p>
+              <p className="t-body mt-4">
                 Podatke možemo otkriti i nadležnim tijelima ako to od nas zatraže na temelju zakona.
               </p>
             </>
@@ -195,12 +216,20 @@ export default function PrivacyView({ lang }: { lang: Lang }) {
           sadrzaj: (
             <>
               <p className="t-body mt-5">
-                <strong>Ova stranica ne postavlja kolačiće.</strong> Nema Google Analyticsa, nema Facebook piksela,
-                nema oglasnih mreža i nema skripti trećih strana koje bi vas mogle pratiti.
+                <strong>Bez vašeg pristanka ova stranica ne postavlja kolačiće</strong> i ne učitava skripte trećih
+                strana. Pri prvom posjetu pitamo vas želite li prihvatiti mjerenje posjeta. Odbijanje je jednako
+                lako kao prihvaćanje, a stranica radi jednako.
               </p>
               <p className="t-body mt-4">
-                Zato ova stranica nema ni onaj skočni prozor s pristankom na kolačiće: nema na što pristati. Sve što
-                stranica učita, od fotografija i slova do koda, dolazi s njezine vlastite adrese.
+                Ako prihvatite, učitava se <strong>Google Analytics 4</strong> (Google Ireland Limited). Postavlja
+                kolačiće _ga i _ga_K1HBHXS1Q4, koji vrijede do 2 godine i služe za razlikovanje posjetitelja i
+                posjeta. Ne koristimo ih za oglašavanje i ne povezujemo ih s podacima iz obrasca. Nema Facebook piksela
+                ni oglasnih mreža.
+              </p>
+              <p className="t-body mt-4">
+                Odluku možete promijeniti u svakom trenutku: poveznica <strong>Postavke kolačića</strong> u podnožju
+                svake stranice ponovno otvara izbor. Ako odbijete ili povučete pristanak, brišemo kolačiće
+                Analyticsa. Vaš izbor pamtimo samo u pohrani vašeg preglednika, do 12 mjeseci.
               </p>
             </>
           ),
@@ -233,7 +262,7 @@ export default function PrivacyView({ lang }: { lang: Lang }) {
             <p className="t-body mt-5">
               Stranica se poslužuje isključivo preko šifrirane veze (HTTPS). Obrazac provjerava unos i na uređaju i na
               poslužitelju, ograničava broj slanja i sadrži skrivenu zamku za automatizirane skripte. Poruka se s
-              poslužitelja prosljeđuje na našu e-mail adresu i nigdje se drugdje ne pohranjuje: nema baze podataka u
+              poslužitelja prosljeđuje na našu e-mail adresu (vidi točku 05). Stranica nema vlastitu bazu podataka u
               koju bi netko mogao provaliti.
             </p>
           ),
@@ -316,6 +345,11 @@ export default function PrivacyView({ lang }: { lang: Lang }) {
                 request before a possible contract is concluded. For recording the IP address the basis is Article
                 6(1)(f), our legitimate interest in protecting the form from misuse.
               </p>
+              <p className="t-body mt-4">
+                We turn on visit measurement (Google Analytics) only with your consent, Article 6(1)(a). It helps us
+                see which pages are read and how visitors find us, so that we can improve the website. You can
+                withdraw your consent at any time, see section 06.
+              </p>
             </>
           ),
         },
@@ -329,6 +363,9 @@ export default function PrivacyView({ lang }: { lang: Lang }) {
                 We keep enquiries for <strong>2 years</strong> after the last communication, after which we delete
                 them. If a business relationship arises from an enquiry, the data becomes part of the documentation
                 about that cooperation and is kept for the periods set by accounting and tax regulations.
+              </p>
+              <p className="t-body mt-4">
+                Visit data in Google Analytics is kept for at most 14 months and is then deleted automatically.
               </p>
               <p className="t-body mt-4">You can also ask for deletion earlier, see section 07.</p>
             </>
@@ -345,6 +382,19 @@ export default function PrivacyView({ lang }: { lang: Lang }) {
                 arrives at our e-mail address and is seen only by the Biz Up Team staff the enquiry is intended for.
               </p>
               <p className="t-body mt-4">
+                We send the form messages and the automatic confirmations through <strong>Resend</strong> (Plus Five
+                Five, Inc., USA), which processes them on our behalf as a data processor. Resend stores records of sent
+                messages, including their content and addresses, in the USA, on our plan for up to 30 days. The transfer
+                is based on the European Commission&apos;s standard contractual clauses.
+              </p>
+              <p className="t-body mt-4">
+                If you agree to visit measurement, data about your visit (pages viewed, type of device and browser,
+                approximate location) is processed on our behalf by <strong>Google Analytics</strong> (Google Ireland
+                Limited) as a data processor. The data may be transferred to the USA, where Google LLC takes part in
+                the EU-US Data Privacy Framework. Google states that Analytics does not log or store visitors&apos; IP
+                addresses.
+              </p>
+              <p className="t-body mt-4">
                 We may also disclose data to the competent authorities if they request it from us on the basis of the
                 law.
               </p>
@@ -358,12 +408,20 @@ export default function PrivacyView({ lang }: { lang: Lang }) {
           sadrzaj: (
             <>
               <p className="t-body mt-5">
-                <strong>This website does not set cookies.</strong> There is no Google Analytics, no Facebook pixel, no
-                advertising networks and no third-party scripts that could track you.
+                <strong>Without your consent this website sets no cookies</strong> and loads no third-party scripts.
+                On your first visit we ask whether you accept visit measurement. Declining is as easy as accepting,
+                and the website works the same either way.
               </p>
               <p className="t-body mt-4">
-                That is why this website has no cookie consent pop-up either: there is nothing to consent to.
-                Everything the page loads, from photographs and fonts to code, comes from its own address.
+                If you accept, <strong>Google Analytics 4</strong> (Google Ireland Limited) is loaded. It sets the
+                cookies _ga and _ga_K1HBHXS1Q4, which last up to 2 years and are used to tell visitors and visits
+                apart. We do not use them for advertising and do not link them to the data from the form. There is no
+                Facebook pixel and there are no advertising networks.
+              </p>
+              <p className="t-body mt-4">
+                You can change your decision at any time: the <strong>Cookie settings</strong> link in the footer of
+                every page reopens the choice. If you decline or withdraw your consent, we delete the Analytics
+                cookies. We remember your choice only in your browser&apos;s storage, for up to 12 months.
               </p>
             </>
           ),
@@ -396,8 +454,8 @@ export default function PrivacyView({ lang }: { lang: Lang }) {
             <p className="t-body mt-5">
               The website is served exclusively over an encrypted connection (HTTPS). The form validates input on both
               the device and the server, limits the number of submissions and contains a hidden trap for automated
-              scripts. The message is passed from the server to our e-mail address and is not stored anywhere else:
-              there is no database for anyone to break into.
+              scripts. The message is passed from the server to our e-mail address (see section 05). The website has
+              no database of its own for anyone to break into.
             </p>
           ),
         },

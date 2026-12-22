@@ -1,5 +1,6 @@
 import SectionLabel from "@/components/ui/SectionLabel";
 import ContactForm from "@/components/ui/ContactForm";
+import MainContact from "@/components/ui/MainContact";
 import { getSite } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import { adresaLinije, contact } from "@/lib/site";
@@ -9,14 +10,12 @@ const copy = {
     label: "Kontakt",
     title: "Razgovarajmo o vašem poslovanju.",
     lead: "Recite nam čime se bavite i što vas trenutno koči. Javljamo se s konkretnim prijedlogom, bez obveze.",
-    phone: "Telefon",
     email: "E-mail",
   },
   en: {
     label: "Contact",
     title: "Let's talk about your business.",
     lead: "Tell us what you do and what is holding you back right now. We come back with a concrete proposal, with no obligation.",
-    phone: "Phone",
     email: "E-mail",
   },
 };
@@ -40,7 +39,9 @@ export default function Contact({ lang }: { lang: Lang }) {
             <h2 className="t-h2 mt-7 max-w-[13ch] text-white">{T.title}</h2>
             <p className="t-lead mt-7 max-w-[42ch] text-white/60">{T.lead}</p>
 
-            <dl className="mt-14 grid gap-px border-t border-white/12 sm:grid-cols-2 lg:grid-cols-1">
+            <MainContact lang={lang} className="mt-12" />
+
+            <dl className="mt-10 grid gap-px border-t border-white/12 sm:grid-cols-2 lg:grid-cols-1">
               {uredi.map((u) => (
                 <div key={u.id} className="pt-6 lg:border-b lg:border-white/12 lg:pb-6">
                   <dt className="t-label text-white/55">{u.label}</dt>
@@ -53,17 +54,6 @@ export default function Contact({ lang }: { lang: Lang }) {
                   </dd>
                 </div>
               ))}
-              <div className="pt-6 lg:border-b lg:border-white/12 lg:pb-6">
-                <dt className="t-label text-white/55">{T.phone}</dt>
-                <dd className="mt-3">
-                  <a
-                    href={contact.phoneHref}
-                    className="inline-block py-1 tabular-nums text-white/85 transition-colors duration-300 hover:text-[var(--red-on-dark)]"
-                  >
-                    {contact.phone}
-                  </a>
-                </dd>
-              </div>
               <div className="pt-6">
                 <dt className="t-label text-white/55">{T.email}</dt>
                 <dd className="mt-3">

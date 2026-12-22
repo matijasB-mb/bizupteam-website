@@ -181,8 +181,8 @@ export default function TermsView({ lang }: { lang: Lang }) {
               <p className="t-body mt-5">
                 Podatke koje pošaljete kroz kontakt obrazac koristimo isključivo za odgovor na vaš upit. Što se točno
                 prikuplja, koliko se čuva, tko mu još ima pristup i koja su vaša prava: sve stoji u{" "}
-                <Link href={path("privacy", lang)} className={A}>Izjavi o privatnosti</Link>. Ova stranica ne postavlja
-                kolačiće i ne koristi analitiku.
+                <Link href={path("privacy", lang)} className={A}>Izjavi o privatnosti</Link>. Mjerenje posjeta Google
+                Analyticsom uključujemo samo uz vaš pristanak.
               </p>
             ),
           },
@@ -340,8 +340,8 @@ export default function TermsView({ lang }: { lang: Lang }) {
               <p className="t-body mt-5">
                 We use the data you send through the contact form only to reply to your enquiry. What exactly is
                 collected, how long it is kept, who else has access to it and what your rights are: it is all in the{" "}
-                <Link href={path("privacy", lang)} className={A}>Privacy policy</Link>. This website sets no cookies and
-                uses no analytics.
+                <Link href={path("privacy", lang)} className={A}>Privacy policy</Link>. We turn on visit measurement with
+                Google Analytics only with your consent.
               </p>
             ),
           },

@@ -1,5 +1,6 @@
 import PageHero from "@/components/ui/PageHero";
 import ContactForm from "@/components/ui/ContactForm";
+import MainContact from "@/components/ui/MainContact";
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { getSite, getUsluge } from "@/lib/content";
@@ -12,7 +13,7 @@ const copy = {
     meta: {
       title: "Kontakt, Osijek i Zagreb",
       description:
-        "Javite se Biz Up Teamu: uredi u Osijeku i Zagrebu. Telekomunikacijske usluge i uredska tehnologija. Telefon 091 636 7770, info@bizupteam.hr.",
+        "Javite se Biz Up Teamu: uredi u Osijeku i Zagrebu. Telekomunikacijske usluge i uredska tehnologija. Telefon 098 950 9187, info@bizupteam.hr.",
       ogDescription: "Recite nam što vam je potrebno i pomoći ćemo vam pronaći odgovarajuće rješenje.",
     },
     crumb: "Kontakt",
@@ -20,7 +21,6 @@ const copy = {
     title: "Razgovarajmo o vašem ispisu.",
     lead: "Recite nam što vam je potrebno i pomoći ćemo vam pronaći odgovarajuće rješenje.",
     where: "Gdje smo",
-    phone: "Telefon",
     email: "E-mail",
     company: "Tvrtka",
     note: "Radimo s poslovnim korisnicima. Ako niste sigurni što točno trebate, nazovite. Kroz par pitanja obično bude jasno.",
@@ -30,7 +30,7 @@ const copy = {
     meta: {
       title: "Contact, Osijek and Zagreb",
       description:
-        "Get in touch with Biz Up Team: offices in Osijek and Zagreb. Telecommunications services and office technology. Phone 091 636 7770, info@bizupteam.hr.",
+        "Get in touch with Biz Up Team: offices in Osijek and Zagreb. Telecommunications services and office technology. Phone 098 950 9187, info@bizupteam.hr.",
       ogDescription: "Tell us what you need and we will help you find the right solution.",
     },
     crumb: "Contact",
@@ -38,7 +38,6 @@ const copy = {
     title: "Let's talk about your printing.",
     lead: "Tell us what you need and we will help you find the right solution.",
     where: "Where we are",
-    phone: "Phone",
     email: "E-mail",
     company: "Company",
     note: "We work with business customers. If you are not sure what exactly you need, call us. A few questions are usually enough to make it clear.",
@@ -70,6 +69,8 @@ export default function ContactView({ lang }: { lang: Lang }) {
             <div className="lg:col-span-5">
               <SectionLabel tone="paper">{T.where}</SectionLabel>
 
+              <MainContact lang={lang} className="mt-10" />
+
               <dl className="mt-10 border-t border-white/12">
                 {uredi.map((u) => (
                   <div key={u.id} className="border-b border-white/12 py-6">
@@ -83,17 +84,6 @@ export default function ContactView({ lang }: { lang: Lang }) {
                     </dd>
                   </div>
                 ))}
-                <div className="border-b border-white/12 py-6">
-                  <dt className="t-label text-white/55">{T.phone}</dt>
-                  <dd className="mt-3">
-                    <a
-                      href={contact.phoneHref}
-                      className="inline-block py-1 text-[1.0625rem] tabular-nums text-white/85 transition-colors duration-300 hover:text-[var(--red-on-dark)]"
-                    >
-                      {contact.phone}
-                    </a>
-                  </dd>
-                </div>
                 <div className="border-b border-white/12 py-6">
                   <dt className="t-label text-white/55">{T.email}</dt>
                   <dd className="mt-3">

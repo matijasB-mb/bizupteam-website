@@ -16,8 +16,9 @@ const staticExport = process.env.BUILD_TARGET === "static";
 
 /**
  * Everything the site needs comes from its own origin — next/font self-hosts
- * the two typefaces, there are no analytics, and the only network call is the
- * same-origin contact endpoint. So the policy can be tight almost everywhere.
+ * the two typefaces, and the only network call is the same-origin contact
+ * endpoint. Google Analytics is the one exception: it loads only after the
+ * visitor consents (ui/CookieConsent), and only these Google hosts are allowed.
  *
  * `unsafe-inline` on scripts is Next's hydration payload; locking that down
  * properly needs per-request nonces through middleware, which is more moving
@@ -26,12 +27,12 @@ const staticExport = process.env.BUILD_TARGET === "static";
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://*.googletagmanager.com${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
   "media-src 'self'",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "form-action 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",

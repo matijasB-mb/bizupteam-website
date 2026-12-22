@@ -350,7 +350,7 @@ export default function Navbar({ lang }: { lang: Lang }) {
           <div className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-6">
             <a
               href={contact.phoneHref}
-              className="hidden xl:inline text-[0.9375rem] font-medium tabular-nums text-[var(--text-2)] transition-colors duration-300 hover:text-[var(--ink)] group-data-[theme=dark]/nav:text-white/70 group-data-[theme=dark]/nav:hover:text-white"
+              className="hidden xl:inline text-[0.9375rem] font-semibold tabular-nums text-[var(--ink)] transition-colors duration-300 hover:text-[var(--red-on-light)] group-data-[theme=dark]/nav:text-white group-data-[theme=dark]/nav:hover:text-[var(--red-on-dark)]"
             >
               {contact.phone}
             </a>
@@ -464,8 +464,9 @@ export default function Navbar({ lang }: { lang: Lang }) {
           </nav>
 
           <div className="flex flex-col gap-4 pt-10">
-            <a href={contact.phoneHref} onClick={closeAll} className="text-lg font-medium tabular-nums text-white">
-              {contact.phone}
+            <a href={contact.phoneHref} onClick={closeAll} className="text-white">
+              <span className="block text-2xl font-semibold tabular-nums">{contact.phone}</span>
+              <span className="mt-1 block text-white/60">{contact.person}</span>
             </a>
             <a href={contact.emailHref} onClick={closeAll} className="text-white/60">{contact.email}</a>
             <Link
